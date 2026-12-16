@@ -1,7 +1,7 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAt": "2026-12-16T06:30:43Z",
-  "source": "poe.ninja",
+  "updatedAt": "2026-12-16T06:47:36Z",
+  "source": "poe.ninja + GGG Currency Exchange",
   "core": {
     "items": [
       {
@@ -42,6 +42,12 @@
       "divineValue": 0.02908,
       "volume": 51702,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine",
+        "perfect-jewellers-orb",
+        "exalted",
+        "perfect-exalted-orb"
+      ],
       "change7d": -47.9
     },
     {
@@ -52,6 +58,12 @@
       "divineValue": 1,
       "volume": 51702,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "mirror",
+        "hinekoras-lock"
+      ],
       "change7d": 91.0
     },
     {
@@ -62,6 +74,12 @@
       "divineValue": 0.005127,
       "volume": 13026,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine",
+        "chaos",
+        "perfect-jewellers-orb",
+        "chance"
+      ],
       "change7d": -80.5
     },
     {
@@ -72,6 +90,9 @@
       "divineValue": 767.8,
       "volume": 5886,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine"
+      ],
       "change7d": 312.8
     },
     {
@@ -82,6 +103,9 @@
       "divineValue": 230.9,
       "volume": 5119,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine"
+      ],
       "change7d": 778.5
     },
     {
@@ -92,6 +116,12 @@
       "divineValue": 0.8605,
       "volume": 3275,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted",
+        "chance"
+      ],
       "change7d": 43.2
     },
     {
@@ -102,6 +132,11 @@
       "divineValue": 1.26,
       "volume": 2109,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 203.8
     },
     {
@@ -112,6 +147,12 @@
       "divineValue": 0.1703,
       "volume": 1612,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine",
+        "chaos",
+        "exalted",
+        "chance"
+      ],
       "change7d": -8.4
     },
     {
@@ -122,6 +163,11 @@
       "divineValue": 1.65,
       "volume": 1243,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 112.6
     },
     {
@@ -132,6 +178,12 @@
       "divineValue": 0.1657,
       "volume": 1197,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine",
+        "chaos",
+        "exalted",
+        "gcp"
+      ],
       "change7d": 12.3
     },
     {
@@ -142,6 +194,12 @@
       "divineValue": 0.8788,
       "volume": 860.5,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine",
+        "chaos",
+        "exalted",
+        "whetstone"
+      ],
       "change7d": 14.6
     },
     {
@@ -152,6 +210,12 @@
       "divineValue": 0.08516,
       "volume": 774.4,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "divine",
+        "chaos",
+        "exalted",
+        "perfect-jewellers-orb"
+      ],
       "change7d": 220.2
     },
     {
@@ -162,6 +226,12 @@
       "divineValue": 0.08222,
       "volume": 738.5,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted",
+        "perfect-jewellers-orb"
+      ],
       "change7d": 5.5
     },
     {
@@ -172,6 +242,12 @@
       "divineValue": 0.06642,
       "volume": 576.1,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "divine",
+        "chance"
+      ],
       "change7d": -12.2
     },
     {
@@ -182,6 +258,12 @@
       "divineValue": 0.01069,
       "volume": 529.9,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "chance"
+      ],
       "change7d": 981.3
     },
     {
@@ -192,6 +274,11 @@
       "divineValue": 0.6836,
       "volume": 287.5,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 213.4
     },
     {
@@ -202,6 +289,12 @@
       "divineValue": 0.01762,
       "volume": 252.1,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "divine",
+        "chance"
+      ],
       "change7d": 28.0
     },
     {
@@ -212,6 +305,11 @@
       "divineValue": 0.06903,
       "volume": 209.3,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "divine"
+      ],
       "change7d": 32.9
     },
     {
@@ -222,6 +320,12 @@
       "divineValue": 0.007191,
       "volume": 202.1,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "scrap"
+      ],
       "change7d": 240.6
     },
     {
@@ -232,6 +336,12 @@
       "divineValue": 0.02965,
       "volume": 201.4,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "scrap"
+      ],
       "change7d": -9.0
     },
     {
@@ -242,6 +352,12 @@
       "divineValue": 0.006436,
       "volume": 190.1,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "divine",
+        "chance"
+      ],
       "change7d": 172.4
     },
     {
@@ -252,6 +368,11 @@
       "divineValue": 0.5478,
       "volume": 182.7,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 841.8
     },
     {
@@ -262,6 +383,11 @@
       "divineValue": 0.4498,
       "volume": 157.2,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 95.8
     },
     {
@@ -272,6 +398,12 @@
       "divineValue": 0.007889,
       "volume": 129.5,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "alch"
+      ],
       "change7d": 436.8
     },
     {
@@ -282,6 +414,12 @@
       "divineValue": 0.1052,
       "volume": 121.4,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "divine",
+        "alch"
+      ],
       "change7d": 1.5
     },
     {
@@ -292,6 +430,11 @@
       "divineValue": 0.8765,
       "volume": 90.72,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 400.3
     },
     {
@@ -302,6 +445,11 @@
       "divineValue": 0.2492,
       "volume": 82.27,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 144.8
     },
     {
@@ -312,6 +460,11 @@
       "divineValue": 0.1323,
       "volume": 80.1,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "divine",
+        "exalted"
+      ],
       "change7d": 19.0
     },
     {
@@ -322,6 +475,11 @@
       "divineValue": 0.6706,
       "volume": 76.67,
       "maxVolumeCurrency": "divine",
+      "topPairs": [
+        "divine",
+        "chaos",
+        "exalted"
+      ],
       "change7d": 34.1
     },
     {
@@ -332,6 +490,12 @@
       "divineValue": 0.0104,
       "volume": 60.34,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "regal"
+      ],
       "change7d": 449.7
     },
     {
@@ -342,6 +506,12 @@
       "divineValue": 0.003855,
       "volume": 60.22,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "divine",
+        "scrap"
+      ],
       "change7d": 149.4
     },
     {
@@ -352,6 +522,12 @@
       "divineValue": 0.005221,
       "volume": 42.42,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "chance"
+      ],
       "change7d": 160.9
     },
     {
@@ -362,6 +538,12 @@
       "divineValue": 0.004459,
       "volume": 42.28,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "transmute"
+      ],
       "change7d": 119.6
     },
     {
@@ -372,6 +554,10 @@
       "divineValue": 0.1529,
       "volume": 41.33,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "exalted"
+      ],
       "change7d": 215.4
     },
     {
@@ -382,6 +568,12 @@
       "divineValue": 0.01079,
       "volume": 30.73,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "chaos",
+        "exalted",
+        "divine",
+        "regal"
+      ],
       "change7d": 22.8
     },
     {
@@ -392,6 +584,12 @@
       "divineValue": 0.00209,
       "volume": 29.53,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "aug"
+      ],
       "change7d": -59.8
     },
     {
@@ -402,6 +600,12 @@
       "divineValue": 0.003981,
       "volume": 23.63,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "whetstone"
+      ],
       "change7d": 316.6
     },
     {
@@ -412,6 +616,12 @@
       "divineValue": 0.0005082,
       "volume": 17.38,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "lesser-jewellers-orb"
+      ],
       "change7d": 253.4
     },
     {
@@ -422,6 +632,12 @@
       "divineValue": 0.00049,
       "volume": 7.85,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "regal"
+      ],
       "change7d": 95.8
     },
     {
@@ -432,6 +648,11 @@
       "divineValue": 0.08725,
       "volume": 7.37,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine"
+      ],
       "change7d": 239.1
     },
     {
@@ -442,6 +663,10 @@
       "divineValue": 0.1388,
       "volume": 4.35,
       "maxVolumeCurrency": "chaos",
+      "topPairs": [
+        "chaos",
+        "exalted"
+      ],
       "change7d": 112.1
     },
     {
@@ -452,6 +677,11 @@
       "divineValue": 0.006593,
       "volume": 3.65,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "lesser-jewellers-orb"
+      ],
       "change7d": 213.4
     },
     {
@@ -462,6 +692,12 @@
       "divineValue": 0.0007508,
       "volume": 3.24,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine",
+        "regal"
+      ],
       "change7d": -70.2
     },
     {
@@ -472,6 +708,12 @@
       "divineValue": 5.758e-05,
       "volume": 2.47,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "aug",
+        "chance"
+      ],
       "change7d": 159.9
     },
     {
@@ -482,6 +724,9 @@
       "divineValue": 0.02703,
       "volume": 2.08,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted"
+      ],
       "change7d": 379.4
     },
     {
@@ -492,6 +737,9 @@
       "divineValue": 0.01488,
       "volume": 1.05,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted"
+      ],
       "change7d": 8.9
     },
     {
@@ -502,6 +750,11 @@
       "divineValue": 0.04484,
       "volume": 0.6502,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos",
+        "divine"
+      ],
       "change7d": 74.9
     },
     {
@@ -512,6 +765,10 @@
       "divineValue": 0.01689,
       "volume": 0.1914,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted",
+        "chaos"
+      ],
       "change7d": 21.6
     },
     {
@@ -522,6 +779,9 @@
       "divineValue": 0.02458,
       "volume": 0.1803,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "chaos"
+      ],
       "change7d": 155.8
     },
     {
@@ -532,6 +792,9 @@
       "divineValue": 0.002887,
       "volume": 0.1333,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted"
+      ],
       "change7d": 143.4
     },
     {
@@ -542,6 +805,9 @@
       "divineValue": 0.0007801,
       "volume": 0.005981,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [
+        "exalted"
+      ],
       "change7d": -81.0
     },
     {
@@ -552,6 +818,7 @@
       "divineValue": 0.0005696,
       "volume": 0.001709,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [],
       "change7d": 0.0
     },
     {
@@ -562,6 +829,7 @@
       "divineValue": 0.001709,
       "volume": 0.0008544,
       "maxVolumeCurrency": "exalted",
+      "topPairs": [],
       "change7d": 114.3
     }
   ]
