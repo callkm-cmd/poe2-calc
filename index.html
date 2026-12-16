@@ -1149,7 +1149,7 @@
       const btn = e.target.closest("[data-quick-pick]");
       if (!btn) return;
       state.quickCurrencyId = btn.dataset.quickPick;
-      state.quickQty = 0;
+      state.quickQty = 1;
       renderAll();
     });
 
