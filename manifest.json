@@ -1,0 +1,9 @@
+{
+  "name": "PoE2 커런시 자동계산기",
+  "short_name": "PoE2 계산기",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0a0e",
+  "theme_color": "#0b0a0e",
+  "lang": "ko"
+}

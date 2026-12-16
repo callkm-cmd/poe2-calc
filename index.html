@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PoE2 커런시 자동계산기</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PoE2 계산기" />
+  <meta name="theme-color" content="#0b0a0e" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0a0e',
+            panel: '#15131a',
+            panel2: '#1d1a24',
+            line: '#2b2636',
+            divine: '#e6b85c',
+            chaos: '#b388ff',
+            exalted: '#f28b50',
+            mirror: '#56ccf2',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Apple SD Gothic Neo"', '"Noto Sans KR"', 'Inter', 'sans-serif'],
+            mono: ['"SF Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      background-color: #07060a;
+      color: #f3efe6;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .safe-top { padding-top: max(12px, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+    .gold-glow {
+      background: radial-gradient(120% 100% at 50% 0%, rgba(230, 184, 92, 0.15) 0%, rgba(21, 19, 26, 0.98) 65%);
+    }
+    .tap-btn:active { transform: scale(0.96); }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-divine/30 selection:text-divine flex justify-center">
+  <!-- Centered iPhone-First Shell -->
+  <div class="mx-auto min-h-screen w-full max-w-[440px] bg-obsidian sm:my-4 sm:min-h-[844px] sm:rounded-[32px] sm:border sm:border-line/80 sm:shadow-[0_24px_80px_rgba(0,0,0,0.75)] flex flex-col relative overflow-x-hidden">
+
+    <!-- Top Header -->
+    <header class="safe-top px-4 pb-2.5 flex items-center justify-between border-b border-line/60 bg-obsidian/95 backdrop-blur-md sticky top-0 z-30">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-divine/25 to-exalted/15 border border-divine/40 flex items-center justify-center shrink-0">
+          <span class="text-divine font-bold text-sm tracking-tight">PoE2</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-[15px] font-bold tracking-tight text-[#f7f2e8] truncate">커런시 자동계산기</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <span id="league-badge" class="truncate">Conquerors of Wraeclast</span>
+            <span class="text-zinc-600">•</span>
+            <span id="rate-source-badge" class="text-divine/90 font-medium">poe.ninja</span>
+          </div>
+        </div>
+      </div>
+      <button id="btn-sync" type="button" class="tap-btn min-h-[38px] px-3 rounded-xl bg-panel2 border border-line text-xs font-medium text-zinc-200 flex items-center gap-1.5 hover:border-divine/50 transition">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-divine" id="sync-icon"></i>
+        <span>시세 갱신</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-4 pt-3 pb-24 space-y-3.5">
+
+      <!-- 1. TOP INPUT SECTION: QUICK CONVERT -->
+      <div id="view-quick" class="space-y-3">
+        <!-- Currency Selector & Quantity Card (TOP) -->
+        <div class="rounded-2xl bg-panel border border-line p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-zinc-300">커런시 선택</span>
+            <span id="quick-unit-rate" class="text-[11px] font-mono text-divine/90">1개 = 0.0051 Div</span>
+          </div>
+
+          <button id="btn-open-quick-picker" type="button" class="tap-btn w-full min-h-[56px] px-3.5 py-2.5 rounded-xl bg-panel2 border border-line hover:border-divine/50 flex items-center justify-between gap-3 transition text-left">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="quick-currency-icon" class="w-10 h-10 rounded-xl bg-obsidian border border-line flex items-center justify-center shrink-0 overflow-hidden"></div>
+              <div class="min-w-0">
+                <div id="quick-currency-ko" class="text-[15px] font-bold text-white truncate">엑잘티드 오브</div>
+                <div id="quick-currency-en" class="text-xs text-zinc-400 truncate">Exalted Orb</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 text-xs font-medium text-divine shrink-0">
+              <span>변경</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </button>
+
+          <!-- Quantity Input -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <button id="btn-quick-minus" type="button" class="tap-btn w-12 h-12 rounded-xl bg-panel2 border border-line text-zinc-200 flex items-center justify-center text-lg font-bold hover:border-divine/40">−</button>
+              <div class="flex-1 relative">
+                <input id="input-quick-qty" type="number" inputmode="decimal" step="any" min="0" value="100"
+                  class="w-full h-12 px-4 rounded-xl bg-obsidian border border-line focus:border-divine focus:outline-none text-right font-mono text-xl font-bold text-white"
+                  aria-label="수량 입력" />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-zinc-500 font-medium pointer-events-none">수량</span>
+              </div>
+              <button id="btn-quick-plus" type="button" class="tap-btn w-12 h-12 rounded-xl bg-panel2 border border-line text-zinc-200 flex items-center justify-center text-lg font-bold hover:border-divine/40">+</button>
+            </div>
+
+            <!-- Quick Increment Chips -->
+            <div class="grid grid-cols-6 gap-1.5">
+              <button type="button" data-add="1" class="quick-add-btn tap-btn h-9 rounded-lg bg-panel2 border border-line text-xs font-mono font-semibold text-zinc-200 hover:border-divine/50">+1</button>
+              <button type="button" data-add="5" class="quick-add-btn tap-btn h-9 rounded-lg bg-panel2 border border-line text-xs font-mono font-semibold text-zinc-200 hover:border-divine/50">+5</button>
+              <button type="button" data-add="10" class="quick-add-btn tap-btn h-9 rounded-lg bg-panel2 border border-line text-xs font-mono font-semibold text-zinc-200 hover:border-divine/50">+10</button>
+              <button type="button" data-add="50" class="quick-add-btn tap-btn h-9 rounded-lg bg-panel2 border border-line text-xs font-mono font-semibold text-zinc-200 hover:border-divine/50">+50</button>
+              <button type="button" data-add="100" class="quick-add-btn tap-btn h-9 rounded-lg bg-panel2 border border-line text-xs font-mono font-semibold text-zinc-200 hover:border-divine/50">+100</button>
+              <button id="btn-quick-clear" type="button" class="tap-btn h-9 rounded-lg bg-red-950/40 border border-red-900/50 text-xs font-semibold text-red-300 hover:border-red-500/60">C</button>
+            </div>
+          </div>
+
+          <!-- Popular Currencies Quick Switch -->
+          <div class="pt-1 border-t border-line/50 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-medium text-zinc-500">빠른 선택</span>
+              <span class="text-[10px] text-zinc-500">탭하여 전환</span>
+            </div>
+            <div id="quick-popular-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1B. TOP INPUT SECTION: BUNDLE / STASH BASKET -->
+      <div id="view-bundle" class="hidden space-y-3">
+        <div class="rounded-2xl bg-panel border border-line p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">내 창고 묶음 계산</h2>
+              <p class="text-[11px] text-zinc-400 mt-0.5">여러 커런시를 담아 총합을 환산합니다</p>
+            </div>
+            <button id="btn-bundle-clear" type="button" class="tap-btn px-2.5 py-1.5 rounded-lg bg-panel2 border border-line text-[11px] font-medium text-zinc-300 hover:text-red-300 hover:border-red-900/60 transition">전체 비우기</button>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-medium text-zinc-500">빠른 추가 (+1)</span>
+            <div id="bundle-quick-add" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+
+          <button id="btn-open-bundle-picker" type="button" class="tap-btn w-full min-h-[44px] rounded-xl bg-divine/15 border border-divine/40 text-divine font-semibold text-sm flex items-center justify-center gap-2 hover:bg-divine/20 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>커런시 검색해서 추가</span>
+          </button>
+        </div>
+
+        <div id="bundle-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 2. MIDDLE MAIN SECTION: 커런시 환산 (Dynamic Top 4 Most-Traded Pairs) -->
+      <section id="major-result-section" class="space-y-3.5">
+        <div class="gold-glow rounded-2xl border border-divine/35 p-3.5 shadow-lg">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-divine shrink-0"></span>
+              <span id="result-title" class="text-[13px] font-bold text-divine tracking-wide truncate">커런시 환산</span>
+            </div>
+            <button id="btn-copy-result" type="button" class="tap-btn px-2.5 py-1 rounded-lg bg-panel2/90 border border-line text-[11px] font-medium text-zinc-200 flex items-center gap-1 hover:border-divine/50 transition shrink-0">
+              <i data-lucide="copy" class="w-3 h-3 text-divine"></i>
+              <span>복사</span>
+            </button>
+          </div>
+          <p id="result-subtitle" class="text-[11px] text-zinc-400 mb-2.5">선택 커런시 최다 거래 화폐 4종 실시간 자동 반영</p>
+
+          <!-- Dynamic 4 Most-Traded Currencies 2x2 Grid -->
+          <div id="top4-grid" class="grid grid-cols-2 gap-2"></div>
+
+          <!-- Smart Split Bar -->
+          <div class="mt-2.5 pt-2 border-t border-line/60 flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-zinc-400 shrink-0">실거래 분할</span>
+            <span id="out-split" class="font-mono font-semibold text-zinc-200 truncate text-right">0 Ex</span>
+          </div>
+        </div>
+
+        <!-- 3. BOTTOM SECTION: 기타 커런시 (User-Configurable) -->
+        <div class="rounded-2xl bg-panel border border-line p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-zinc-200">기타 커런시</span>
+              <span id="custom-list-count" class="text-[11px] text-zinc-500 ml-1.5">6종</span>
+            </div>
+            <button id="btn-open-custom-config" type="button" class="tap-btn px-2.5 py-1.5 rounded-lg bg-panel2 border border-line hover:border-divine/50 text-[11px] font-semibold text-divine flex items-center gap-1 transition">
+              <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+              <span>설정</span>
+            </button>
+          </div>
+          <div id="custom-secondary-list" class="divide-y divide-line/60"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE RATES & SETTINGS -->
+      <div id="view-rates" class="hidden space-y-3.5">
+        <div class="rounded-2xl bg-panel border border-line p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white">기준 시세표 (53종)</h2>
+              <p id="rates-meta-text" class="text-[11px] text-zinc-400 mt-0.5">2026-12-16 Conquerors of Wraeclast · poe.ninja</p>
+            </div>
+            <button id="btn-reset-rates" type="button" class="tap-btn px-2.5 py-1.5 rounded-lg bg-panel2 border border-line text-[11px] font-medium text-zinc-300 hover:border-divine/50 transition">초기화</button>
+          </div>
+          <div id="core-rate-pills" class="grid grid-cols-3 gap-2 pt-1"></div>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="btn-open-import" type="button" class="tap-btn flex-1 h-9 rounded-xl bg-panel2 border border-line text-xs font-medium text-zinc-200 flex items-center justify-center gap-1.5 hover:border-divine/50">
+              <i data-lucide="file-json" class="w-3.5 h-3.5 text-divine"></i>
+              <span>poe.ninja JSON 붙여넣기</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="input-rates-search" type="text" placeholder="한글 또는 영문 검색 (예: 신성한, annul, 바알)"
+              class="w-full h-11 pl-10 pr-4 rounded-xl bg-panel border border-line focus:border-divine focus:outline-none text-[14px] text-white placeholder:text-zinc-500" />
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" data-cat="ALL" class="cat-filter-btn tap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-divine text-obsidian">전체</button>
+            <button type="button" data-cat="Currency" class="cat-filter-btn tap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-panel2 text-zinc-300 border border-line">일반 커런시</button>
+            <button type="button" data-cat="Vaal" class="cat-filter-btn tap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-panel2 text-zinc-300 border border-line">바알</button>
+          </div>
+        </div>
+
+        <div id="rates-list" class="space-y-2"></div>
+      </div>
+    </main>
+
+    <!-- Bottom iOS-Style Tab Bar -->
+    <nav class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-panel/95 backdrop-blur-xl border-t border-line/80 px-4 pt-2 z-30">
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-tab="quick" class="nav-tab-btn tap-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-divine transition">
+          <i data-lucide="calculator" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">커런시 환산</span>
+        </button>
+        <button type="button" data-tab="bundle" class="nav-tab-btn tap-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition relative">
+          <i data-lucide="layers" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">묶음 계산</span>
+          <span id="bundle-badge" class="hidden absolute top-1 right-6 min-w-[18px] h-[18px] px-1 rounded-full bg-divine text-obsidian text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button type="button" data-tab="rates" class="nav-tab-btn tap-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 transition">
+          <i data-lucide="trending-up" class="w-5 h-5 mb-0.5"></i>
+          <span class="text-[11px] font-semibold">시세표</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Bottom Sheet: Currency Picker -->
+    <div id="modal-picker" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm">
+      <div class="w-full max-w-[440px] max-h-[82vh] bg-panel border-t sm:border border-line rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="p-4 border-b border-line flex items-center justify-between">
+          <h3 id="picker-title" class="text-[15px] font-bold text-white">커런시 선택</h3>
+          <button id="btn-close-picker" type="button" class="tap-btn w-8 h-8 rounded-full bg-panel2 flex items-center justify-center text-zinc-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="p-3 border-b border-line/60">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="input-picker-search" type="text" placeholder="한글/영문 이름 검색 (예: 엑잘, divine, 소멸)"
+              class="w-full h-11 pl-10 pr-4 rounded-xl bg-obsidian border border-line focus:border-divine focus:outline-none text-[15px] text-white placeholder:text-zinc-500" />
+          </div>
+        </div>
+        <div id="picker-list" class="flex-1 overflow-y-auto p-3 space-y-1.5 safe-bottom"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Customize Other Currencies -->
+    <div id="modal-custom-config" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm">
+      <div class="w-full max-w-[440px] max-h-[84vh] bg-panel border-t sm:border border-line rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+        <div class="p-4 border-b border-line flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-[15px] font-bold text-white">기타 커런시 표시 설정</h3>
+            <p class="text-[11px] text-zinc-400 mt-0.5">아래 목록에 함께 보여줄 커런시를 골라두세요</p>
+          </div>
+          <button id="btn-close-custom-config" type="button" class="tap-btn w-8 h-8 rounded-full bg-panel2 flex items-center justify-center text-zinc-300 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="p-3 border-b border-line/60 flex items-center gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="input-custom-search" type="text" placeholder="커런시 검색..."
+              class="w-full h-10 pl-9 pr-3 rounded-xl bg-obsidian border border-line focus:border-divine focus:outline-none text-sm text-white placeholder:text-zinc-500" />
+          </div>
+          <button id="btn-reset-custom-list" type="button" class="tap-btn h-10 px-3 rounded-xl bg-panel2 border border-line text-xs font-medium text-zinc-300 shrink-0">기본값</button>
+        </div>
+        <div id="custom-config-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
+        <div class="p-3 border-t border-line bg-panel safe-bottom">
+          <button id="btn-done-custom-config" type="button" class="tap-btn w-full h-11 rounded-xl bg-divine text-obsidian text-sm font-bold">설정 완료</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Edit Custom Rate -->
+    <div id="modal-edit-rate" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm">
+      <div class="w-full max-w-[440px] bg-panel border-t sm:border border-line rounded-t-3xl sm:rounded-3xl p-4 space-y-4 safe-bottom shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 id="edit-rate-title" class="text-[15px] font-bold text-white">시세 직접 수정</h3>
+            <p id="edit-rate-sub" class="text-xs text-zinc-400 mt-0.5"></p>
+          </div>
+          <button id="btn-close-edit-rate" type="button" class="tap-btn w-8 h-8 rounded-full bg-panel2 flex items-center justify-center text-zinc-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <label for="input-edit-div" class="block text-xs font-medium text-zinc-400 mb-1.5">1개당 신성한 오브 (Divine) 가치</label>
+            <input id="input-edit-div" type="number" inputmode="decimal" step="any" min="0"
+              class="w-full h-12 px-4 rounded-xl bg-obsidian border border-line focus:border-divine focus:outline-none font-mono text-lg font-bold text-white" />
+          </div>
+          <div id="edit-rate-hint" class="text-xs text-zinc-400 bg-panel2/80 rounded-xl p-3 border border-line/60"></div>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-revert-single-rate" type="button" class="tap-btn flex-1 h-11 rounded-xl bg-panel2 border border-line text-xs font-semibold text-zinc-300">기본값 복원</button>
+          <button id="btn-save-single-rate" type="button" class="tap-btn flex-[2] h-11 rounded-xl bg-divine text-obsidian text-sm font-bold">저장하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: JSON Import -->
+    <div id="modal-import" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm">
+      <div class="w-full max-w-[440px] bg-panel border-t sm:border border-line rounded-t-3xl sm:rounded-3xl p-4 space-y-3 safe-bottom shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-[15px] font-bold text-white">poe.ninja 시세 JSON 붙여넣기</h3>
+          <button id="btn-close-import" type="button" class="tap-btn w-8 h-8 rounded-full bg-panel2 flex items-center justify-center text-zinc-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          <code class="text-divine">poe.ninja/poe2/api/economy/exchange/current/overview</code> 응답 JSON을 붙여넣으면 모든 커런시 시세가 즉시 갱신됩니다.
+        </p>
+        <textarea id="input-import-json" rows="5" placeholder='{"lines": [...], "items": [...]}'
+          class="w-full p-3 rounded-xl bg-obsidian border border-line focus:border-divine focus:outline-none font-mono text-xs text-zinc-200"></textarea>
+        <button id="btn-apply-import" type="button" class="tap-btn w-full h-11 rounded-xl bg-divine text-obsidian text-sm font-bold">시세 적용하기</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#24202e] border border-divine/50 text-xs font-medium text-white shadow-xl opacity-0 transition-opacity duration-200 max-w-[90vw] text-center"></div>
+  </div>
+
+  <script>
+    const SNAPSHOT_DATE = "2026-12-16";
+    const DEFAULT_LEAGUE = "Conquerors of Wraeclast";
+    const BASE_CURRENCIES = [{"id": "chaos", "name": "Chaos Orb", "ko": "카오스 오브", "aliases": "카오스 카옵 c", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp", "divineValue": 0.02911, "volume": 52238, "maxVolumeCurrency": "divine", "change7d": -47.8}, {"id": "divine", "name": "Divine Orb", "ko": "신성한 오브", "aliases": "디바인 딥 div", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencymodvalues.webp", "divineValue": 1, "volume": 52238, "maxVolumeCurrency": "chaos", "change7d": 89.7}, {"id": "exalted", "name": "Exalted Orb", "ko": "엑잘티드 오브", "aliases": "엑잘 액잘 ex", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp", "divineValue": 0.005109, "volume": 12991, "maxVolumeCurrency": "divine", "change7d": -80.1}, {"id": "mirror", "name": "Mirror of Kalandra", "ko": "칼란드라의 거울", "aliases": "거울 미러 mir", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyduplicate.webp", "divineValue": 753.3, "volume": 4771, "maxVolumeCurrency": "divine", "change7d": 372.3}, {"id": "hinekoras-lock", "name": "Hinekora's Lock", "ko": "히네코라의 자물쇠", "aliases": "히네코라 락 자물쇠", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/hinekoraslock.webp", "divineValue": 232.4, "volume": 4763, "maxVolumeCurrency": "divine", "change7d": 811.2}, {"id": "perfect-jewellers-orb", "name": "Perfect Jeweller's Orb", "ko": "완벽한 쥬얼러의 오브", "aliases": "완벽 쥬얼러 6링 퍼펙트", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers03.webp", "divineValue": 0.8954, "volume": 3343, "maxVolumeCurrency": "chaos", "change7d": 52.1}, {"id": "perfect-exalted-orb", "name": "Perfect Exalted Orb", "ko": "완벽한 엑잘티드 오브", "aliases": "완벽 엑잘 퍼펙트", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp", "divineValue": 1.27, "volume": 2158, "maxVolumeCurrency": "chaos", "change7d": 163.0}, {"id": "annul", "name": "Orb of Annulment", "ko": "소멸의 오브", "aliases": "소멸 어널 annul", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/annullorb.webp", "divineValue": 0.1664, "volume": 1550, "maxVolumeCurrency": "divine", "change7d": -13.7}, {"id": "fracturing-orb", "name": "Fracturing Orb", "ko": "분열의 오브", "aliases": "분열 프랙처", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/fracturingorb.webp", "divineValue": 1.66, "volume": 1252, "maxVolumeCurrency": "chaos", "change7d": 185.3}, {"id": "perfect-orb-of-augmentation", "name": "Perfect Orb of Augmentation", "ko": "완벽한 확장의 오브", "aliases": "완벽 확장 퍼펙트", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp", "divineValue": 0.165, "volume": 1153, "maxVolumeCurrency": "divine", "change7d": 11.3}, {"id": "perfect-chaos-orb", "name": "Perfect Chaos Orb", "ko": "완벽한 카오스 오브", "aliases": "완벽 카오스 퍼펙트", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp", "divineValue": 0.7816, "volume": 791.7, "maxVolumeCurrency": "chaos", "change7d": 203.1}, {"id": "greater-chaos-orb", "name": "Greater Chaos Orb", "ko": "상급 카오스 오브", "aliases": "상급 카오스 그레이터", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp", "divineValue": 0.0821, "volume": 762.5, "maxVolumeCurrency": "chaos", "change7d": 3.5}, {"id": "chance", "name": "Orb of Chance", "ko": "기회의 오브", "aliases": "기회 찬스", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetounique.webp", "divineValue": 0.08104, "volume": 750.0, "maxVolumeCurrency": "chaos", "change7d": 186.1}, {"id": "greater-exalted-orb", "name": "Greater Exalted Orb", "ko": "상급 엑잘티드 오브", "aliases": "상급 엑잘 그레이터", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp", "divineValue": 0.07045, "volume": 625.1, "maxVolumeCurrency": "chaos", "change7d": -2.0}, {"id": "scrap", "name": "Armourer's Scrap", "ko": "방어구 장인의 고철", "aliases": "고철 스크랩 퀄리티", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyarmourquality.webp", "divineValue": 0.01092, "volume": 553.8, "maxVolumeCurrency": "exalted", "change7d": 700.0}, {"id": "vaal-cultivation-orb", "name": "Vaal Cultivation Orb", "ko": "바알 재배 오브", "aliases": "바알 재배", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionhistoricvaalorb.webp", "divineValue": 0.6737, "volume": 278.6, "maxVolumeCurrency": "chaos", "change7d": 64.8}, {"id": "gcp", "name": "Gemcutter's Prism", "ko": "세공사의 프리즘", "aliases": "세공사 프리즘 gcp 젬퀄", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencygemquality.webp", "divineValue": 0.01773, "volume": 255.9, "maxVolumeCurrency": "chaos", "change7d": 25.9}, {"id": "perfect-orb-of-transmutation", "name": "Perfect Orb of Transmutation", "ko": "완벽한 진화의 오브", "aliases": "완벽 진화 퍼펙트", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp", "divineValue": 0.07263, "volume": 224.7, "maxVolumeCurrency": "chaos", "change7d": 5.1}, {"id": "greater-jewellers-orb", "name": "Greater Jeweller's Orb", "ko": "상급 쥬얼러의 오브", "aliases": "상급 쥬얼러 5링", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers02.webp", "divineValue": 0.03025, "volume": 211.0, "maxVolumeCurrency": "exalted", "change7d": -1.9}, {"id": "whetstone", "name": "Blacksmith's Whetstone", "ko": "대장장이의 숫돌", "aliases": "숫돌 웨트스톤", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyweaponquality.webp", "divineValue": 0.007184, "volume": 208.9, "maxVolumeCurrency": "exalted", "change7d": 252.6}, {"id": "alch", "name": "Orb of Alchemy", "ko": "연금술의 오브", "aliases": "연금술 알케 알크", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetorare.webp", "divineValue": 0.006368, "volume": 184.7, "maxVolumeCurrency": "exalted", "change7d": 150.3}, {"id": "crystallised-corruption", "name": "Crystallised Corruption", "ko": "결정화된 타락", "aliases": "결정화 타락", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncrystallisedcorruption.webp", "divineValue": 0.5384, "volume": 174.5, "maxVolumeCurrency": "chaos", "change7d": 824.9}, {"id": "vaal-blacksmiths-infuser", "name": "Vaal Blacksmith's Infuser", "ko": "바알 대장장이의 주입기", "aliases": "바알 숫돌 주입기", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaalblacksmithswhetstone.webp", "divineValue": 0.4306, "volume": 153.0, "maxVolumeCurrency": "chaos", "change7d": 78.5}, {"id": "perfect-regal-orb", "name": "Perfect Regal Orb", "ko": "완벽한 제왕의 오브", "aliases": "완벽 제왕 퍼펙트", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp", "divineValue": 0.1059, "volume": 124.4, "maxVolumeCurrency": "chaos", "change7d": 13.2}, {"id": "vaal", "name": "Vaal Orb", "ko": "바알 오브", "aliases": "바알 타락", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyvaal.webp", "divineValue": 0.007512, "volume": 124.2, "maxVolumeCurrency": "exalted", "change7d": 441.0}, {"id": "orb-of-extraction", "name": "Orb of Extraction", "ko": "추출의 오브", "aliases": "추출 익스트랙션", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionsocketableextractorcurrency.webp", "divineValue": 0.8908, "volume": 100.4, "maxVolumeCurrency": "chaos", "change7d": 465.2}, {"id": "architects-orb", "name": "Architect's Orb", "ko": "건축가의 오브", "aliases": "건축가 아키텍트", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursiongreatervaalorb.webp", "divineValue": 0.2547, "volume": 80.02, "maxVolumeCurrency": "chaos", "change7d": 150.0}, {"id": "vaal-armourers-infuser", "name": "Vaal Armourer's Infuser", "ko": "바알 방어구 장인의 주입기", "aliases": "바알 방어구 주입기", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaakarmourersscrap.webp", "divineValue": 0.1312, "volume": 78.63, "maxVolumeCurrency": "chaos", "change7d": 17.5}, {"id": "vaal-catalysing-infuser", "name": "Vaal Catalysing Infuser", "ko": "바알 촉매 주입기", "aliases": "바알 촉매", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaalcatalyst.webp", "divineValue": 0.6008, "volume": 61.78, "maxVolumeCurrency": "chaos", "change7d": 244.0}, {"id": "regal", "name": "Regal Orb", "ko": "제왕의 오브", "aliases": "제왕 리갈", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp", "divineValue": 0.003749, "volume": 61.28, "maxVolumeCurrency": "exalted", "change7d": 104.4}, {"id": "bauble", "name": "Glassblower's Bauble", "ko": "유리직공의 방울", "aliases": "유리직공 방울 플라스크", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyflaskquality.webp", "divineValue": 0.009971, "volume": 57.96, "maxVolumeCurrency": "exalted", "change7d": 422.9}, {"id": "greater-orb-of-transmutation", "name": "Greater Orb of Transmutation", "ko": "상급 진화의 오브", "aliases": "상급 진화", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp", "divineValue": 0.004491, "volume": 44.34, "maxVolumeCurrency": "exalted", "change7d": 119.9}, {"id": "artificers", "name": "Artificer's Orb", "ko": "장인의 오브", "aliases": "장인 아티피서 소켓", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddequipmentsocket.webp", "divineValue": 0.004775, "volume": 38.57, "maxVolumeCurrency": "exalted", "change7d": 129.9}, {"id": "core-destabiliser", "name": "Core Destabiliser", "ko": "핵 불안정화 장치", "aliases": "핵 불안정", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncoredestabliser.webp", "divineValue": 0.149, "volume": 38.4, "maxVolumeCurrency": "chaos", "change7d": 207.1}, {"id": "greater-regal-orb", "name": "Greater Regal Orb", "ko": "상급 제왕의 오브", "aliases": "상급 제왕", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp", "divineValue": 0.01105, "volume": 31.99, "maxVolumeCurrency": "exalted", "change7d": 11.8}, {"id": "greater-orb-of-augmentation", "name": "Greater Orb of Augmentation", "ko": "상급 확장의 오브", "aliases": "상급 확장", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp", "divineValue": 0.002179, "volume": 30.34, "maxVolumeCurrency": "exalted", "change7d": 10.2}, {"id": "etcher", "name": "Arcanist's Etcher", "ko": "비전학자의 식각기", "aliases": "식각기 에처", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyweaponmagicquality.webp", "divineValue": 0.003784, "volume": 22.82, "maxVolumeCurrency": "exalted", "change7d": 285.8}, {"id": "aug", "name": "Orb of Augmentation", "ko": "확장의 오브", "aliases": "확장 어그", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp", "divineValue": 0.0004876, "volume": 17.43, "maxVolumeCurrency": "exalted", "change7d": 295.8}, {"id": "transmute", "name": "Orb of Transmutation", "ko": "진화의 오브", "aliases": "진화 트랜스뮤트", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp", "divineValue": 0.0004913, "volume": 8.61, "maxVolumeCurrency": "exalted", "change7d": 170.7}, {"id": "cryptic-key", "name": "Cryptic Key", "ko": "수수께끼의 열쇠", "aliases": "열쇠 키", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/strongboxskeletonkey.webp", "divineValue": 0.08488, "volume": 6.85, "maxVolumeCurrency": "exalted", "change7d": 211.6}, {"id": "chance-shard", "name": "Chance Shard", "ko": "기회의 파편", "aliases": "기회 파편", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetouniqueshard.webp", "divineValue": 0.006477, "volume": 3.82, "maxVolumeCurrency": "exalted", "change7d": 208.8}, {"id": "wisdom", "name": "Scroll of Wisdom", "ko": "지혜의 두루마리", "aliases": "지혜 감정서", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyidentification.webp", "divineValue": 5.441e-05, "volume": 3.09, "maxVolumeCurrency": "exalted", "change7d": 127.2}, {"id": "kamasas-orb-of-sacrifice", "name": "Kamasa's Orb of Sacrifice", "ko": "카마사의 희생 오브", "aliases": "카마사 희생", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb3.webp", "divineValue": 0.1297, "volume": 3.07, "maxVolumeCurrency": "chaos", "change7d": 41.8}, {"id": "lesser-jewellers-orb", "name": "Lesser Jeweller's Orb", "ko": "하급 쥬얼러의 오브", "aliases": "하급 쥬얼러 4링", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers01.webp", "divineValue": 0.0006295, "volume": 2.91, "maxVolumeCurrency": "exalted", "change7d": -79.3}, {"id": "ancient-infuser", "name": "Ancient Infuser", "ko": "고대 주입기", "aliases": "고대 주입", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionancientinfusion.webp", "divineValue": 0.02869, "volume": 2.16, "maxVolumeCurrency": "exalted", "change7d": 413.5}, {"id": "vaal-arcanists-infuser", "name": "Vaal Arcanist's Infuser", "ko": "바알 비전학자의 주입기", "aliases": "바알 비전학자", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaalarcanistsetcher.webp", "divineValue": 0.01512, "volume": 0.975, "maxVolumeCurrency": "exalted", "change7d": 10.9}, {"id": "kopecs-orb-of-sacrifice", "name": "Kopec's Orb of Sacrifice", "ko": "코펙의 희생 오브", "aliases": "코펙 희생", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb2.webp", "divineValue": 0.03988, "volume": 0.585, "maxVolumeCurrency": "exalted", "change7d": 56.1}, {"id": "yuguls-orb-of-sacrifice", "name": "Yugul's Orb of Sacrifice", "ko": "유굴의 희생 오브", "aliases": "유굴 희생", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb4.webp", "divineValue": 0.02407, "volume": 0.1805, "maxVolumeCurrency": "exalted", "change7d": 117.4}, {"id": "yaomacs-orb-of-sacrifice", "name": "Yaomac's Orb of Sacrifice", "ko": "야오막의 희생 오브", "aliases": "야오막 희생", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb1.webp", "divineValue": 0.0175, "volume": 0.178, "maxVolumeCurrency": "exalted", "change7d": 3.2}, {"id": "artificers-shard", "name": "Artificer's Shard", "ko": "장인의 파편", "aliases": "장인 파편", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddequipmentsocketshard.webp", "divineValue": 0.00287, "volume": 0.1201, "maxVolumeCurrency": "exalted", "change7d": 136.5}, {"id": "vaal-siphoner", "name": "Vaal Siphoner", "ko": "바알 흡수기", "aliases": "바알 흡수", "category": "Vaal", "image": "https://assets.poe.ninja/poe2/items/incubatorstackable/incursionvaalsiphoner.webp", "divineValue": 0.004738, "volume": 0.03396, "maxVolumeCurrency": "chaos", "change7d": -71.5}, {"id": "regal-shard", "name": "Regal Shard", "ko": "제왕의 파편", "aliases": "제왕 파편", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorareshard.webp", "divineValue": 0.0005677, "volume": 0.001703, "maxVolumeCurrency": "exalted", "change7d": 0.0}, {"id": "transmutation-shard", "name": "Transmutation Shard", "ko": "진화의 파편", "aliases": "진화 파편", "category": "Currency", "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagicshard.webp", "divineValue": 0.001703, "volume": 0.0008515, "maxVolumeCurrency": "exalted", "change7d": 162.5}];
+
+    const POPULAR_IDS = [
+      "divine", "chaos", "exalted", "mirror",
+      "perfect-jewellers-orb", "annul", "fracturing-orb", "chance",
+      "greater-exalted-orb", "alch", "vaal", "gcp"
+    ];
+
+    const DEFAULT_CUSTOM_IDS = [
+      "perfect-jewellers-orb", "annul", "fracturing-orb", "chance", "alch", "vaal"
+    ];
+
+    const STORAGE_RATES_KEY = "poe2_calc_custom_rates_v1";
+    const STORAGE_OTHER_KEY = "poe2_calc_other_currencies_v1";
+
+    const ACCENT_MAP = {
+      divine: { border: "border-divine/35", bg: "bg-divine/10", text: "text-divine" },
+      chaos: { border: "border-chaos/35", bg: "bg-chaos/10", text: "text-chaos" },
+      exalted: { border: "border-exalted/35", bg: "bg-exalted/10", text: "text-exalted" },
+      mirror: { border: "border-mirror/35", bg: "bg-mirror/10", text: "text-mirror" },
+    };
+
+    const state = {
+      league: DEFAULT_LEAGUE,
+      snapshotDate: SNAPSHOT_DATE,
+      currencies: BASE_CURRENCIES.map(c => ({ ...c })),
+      customRates: {},
+      otherCurrencyIds: [...DEFAULT_CUSTOM_IDS],
+      activeTab: "quick",
+      quickCurrencyId: "exalted",
+      quickQty: 100,
+      bundleItems: [],
+      ratesSearch: "",
+      ratesCategory: "ALL",
+      pickerMode: "quick",
+      editingCurrencyId: null,
+    };
+
+    // Safe localStorage load
+    try {
+      const savedRates = localStorage.getItem(STORAGE_RATES_KEY);
+      if (savedRates) {
+        const parsed = JSON.parse(savedRates);
+        if (parsed && typeof parsed === "object") state.customRates = parsed;
+      }
+      const savedOther = localStorage.getItem(STORAGE_OTHER_KEY);
+      if (savedOther) {
+        const parsedOther = JSON.parse(savedOther);
+        if (Array.isArray(parsedOther)) state.otherCurrencyIds = parsedOther;
+      }
+    } catch (e) {}
+
+    function saveCustomRates() {
+      try { localStorage.setItem(STORAGE_RATES_KEY, JSON.stringify(state.customRates)); } catch (e) {}
+    }
+
+    function saveOtherCurrencies() {
+      try { localStorage.setItem(STORAGE_OTHER_KEY, JSON.stringify(state.otherCurrencyIds)); } catch (e) {}
+    }
+
+    function getCurrency(id) {
+      return state.currencies.find(c => c.id === id) || state.currencies[0];
+    }
+
+    function getEffectiveDiv(id) {
+      if (Object.prototype.hasOwnProperty.call(state.customRates, id)) {
+        const v = Number(state.customRates[id]);
+        if (Number.isFinite(v) && v > 0) return v;
+      }
+      const c = getCurrency(id);
+      return c && Number.isFinite(c.divineValue) && c.divineValue > 0 ? c.divineValue : 0;
+    }
+
+    function formatNum(val, forceDecimals) {
+      if (!Number.isFinite(val) || val === 0) return "0";
+      const abs = Math.abs(val);
+      if (forceDecimals !== undefined) {
+        return val.toLocaleString("en-US", { maximumFractionDigits: forceDecimals });
+      }
+      if (abs >= 1000) return val.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      if (abs >= 10) return val.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      if (abs >= 0.1) return val.toLocaleString("en-US", { maximumFractionDigits: 3 });
+      if (abs >= 0.001) return val.toLocaleString("en-US", { maximumFractionDigits: 4 });
+      return val.toLocaleString("en-US", { maximumFractionDigits: 5 });
+    }
+
+    function iconHtml(c, sizeClass = "w-7 h-7") {
+      const letter = (c.name || "?").charAt(0).toUpperCase();
+      return `
+        <img src="${c.image}" alt="${c.name}" class="${sizeClass} object-contain" loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <span class="hidden w-full h-full items-center justify-center text-xs font-bold text-divine">${letter}</span>
+      `;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function getTotalDivine() {
+      if (state.activeTab === "bundle") {
+        return state.bundleItems.reduce((sum, item) => {
+          const q = Number(item.qty);
+          if (!Number.isFinite(q) || q <= 0) return sum;
+          return sum + q * getEffectiveDiv(item.id);
+        }, 0);
+      }
+      const q = Number(state.quickQty);
+      if (!Number.isFinite(q) || q <= 0) return 0;
+      return q * getEffectiveDiv(state.quickCurrencyId);
+    }
+
+    // Dynamically pick the 4 most-traded currencies for the selected currency (real-time volume & maxVolumeCurrency)
+    function getDynamicTop4Ids() {
+      const byVolume = [...state.currencies].sort((a, b) => (b.volume || 0) - (a.volume || 0));
+      const picked = [];
+      const excludeId = state.activeTab === "quick" ? state.quickCurrencyId : null;
+
+      if (state.activeTab === "quick") {
+        const selected = getCurrency(state.quickCurrencyId);
+        if (selected && selected.maxVolumeCurrency && selected.maxVolumeCurrency !== excludeId) {
+          const pair = state.currencies.find(c => c.id === selected.maxVolumeCurrency);
+          if (pair) picked.push(pair.id);
+        }
+      }
+
+      for (const c of byVolume) {
+        if (picked.length >= 4) break;
+        if (c.id === excludeId) continue;
+        if (!picked.includes(c.id)) picked.push(c.id);
+      }
+      return picked;
+    }
+
+    function computeSmartSplit(totalDiv) {
+      if (!Number.isFinite(totalDiv) || totalDiv <= 0) return "0 Ex";
+      const mirrorDiv = getEffectiveDiv("mirror");
+      const chaosDiv = getEffectiveDiv("chaos");
+      const exDiv = getEffectiveDiv("exalted");
+
+      let rem = totalDiv;
+      const parts = [];
+
+      if (mirrorDiv > 0 && rem >= mirrorDiv) {
+        const m = Math.floor(rem / mirrorDiv);
+        parts.push(`${m.toLocaleString("en-US")} Mir`);
+        rem -= m * mirrorDiv;
+      }
+      if (rem >= 1) {
+        const d = Math.floor(rem);
+        parts.push(`${d.toLocaleString("en-US")} Div`);
+        rem -= d;
+      }
+      if (chaosDiv > 0 && rem >= chaosDiv) {
+        const c = Math.floor(rem / chaosDiv);
+        if (c > 0) {
+          parts.push(`${c.toLocaleString("en-US")} Chaos`);
+          rem -= c * chaosDiv;
+        }
+      }
+      if (exDiv > 0 && rem > 0) {
+        const ex = Math.round(rem / exDiv);
+        if (ex > 0 || parts.length === 0) {
+          parts.push(`${ex.toLocaleString("en-US")} Ex`);
+        }
+      }
+      return parts.length ? parts.join(" + ") : "0 Ex";
+    }
+
+    function renderConversionSection() {
+      const totalDiv = getTotalDivine();
+      const top4Ids = getDynamicTop4Ids();
+      const selected = getCurrency(state.quickCurrencyId);
+      const topPairId = state.activeTab === "quick" ? (selected.maxVolumeCurrency || "") : "";
+
+      const titleEl = document.getElementById("result-title");
+      const subEl = document.getElementById("result-subtitle");
+      if (state.activeTab === "bundle") {
+        titleEl.textContent = `커런시 환산 · 묶음 총합 (${state.bundleItems.length}종)`;
+        subEl.textContent = "현재 리그 거래량 상위 4종 기준 실시간 환산";
+      } else {
+        const q = Number(state.quickQty) || 0;
+        titleEl.textContent = `커런시 환산 · ${formatNum(q)} ${selected.ko}`;
+        const pairObj = topPairId ? getCurrency(topPairId) : null;
+        subEl.textContent = pairObj
+          ? `${selected.ko} 최다 거래쌍(${pairObj.ko}) 포함 상위 4종`
+          : "거래량 상위 4종 실시간 자동 반영";
+      }
+
+      const gridEl = document.getElementById("top4-grid");
+      gridEl.innerHTML = top4Ids.map((id, idx) => {
+        const c = getCurrency(id);
+        const cDiv = getEffectiveDiv(id);
+        const val = cDiv > 0 ? totalDiv / cDiv : 0;
+        const accent = ACCENT_MAP[id] || { border: "border-emerald-500/30", bg: "bg-emerald-500/10", text: "text-emerald-300" };
+        const isTopPair = state.activeTab === "quick" && idx === 0 && id === topPairId;
+
+        return `
+          <div class="rounded-xl bg-panel/95 border ${accent.border} px-3 py-2.5 flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg ${accent.bg} border ${accent.border} flex items-center justify-center shrink-0 overflow-hidden">
+              ${iconHtml(c, "w-7 h-7")}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1">
+                <span class="text-[11px] ${accent.text} font-medium leading-tight truncate">${c.ko}</span>
+                ${isTopPair ? '<span class="px-1 py-0.2 rounded bg-divine/20 text-divine text-[9px] font-bold shrink-0">최다</span>' : ''}
+              </div>
+              <div class="text-[17px] font-bold font-mono text-white leading-tight truncate mt-0.5">${formatNum(val)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("out-split").textContent = computeSmartSplit(totalDiv);
+
+      // Render User-Configurable "기타 커런시"
+      document.getElementById("custom-list-count").textContent = `${state.otherCurrencyIds.length}종`;
+      const secWrap = document.getElementById("custom-secondary-list");
+      if (state.otherCurrencyIds.length === 0) {
+        secWrap.innerHTML = `
+          <div class="py-5 text-center space-y-1">
+            <div class="text-xs text-zinc-400">표시할 기타 커런시가 없습니다.</div>
+            <div class="text-[11px] text-zinc-500">오른쪽 위 [설정] 버튼을 눌러 원하는 커런시를 추가하세요.</div>
+          </div>
+        `;
+      } else {
+        secWrap.innerHTML = state.otherCurrencyIds.map(id => {
+          const c = getCurrency(id);
+          const cDiv = getEffectiveDiv(id);
+          const eq = cDiv > 0 ? totalDiv / cDiv : 0;
+          return `
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-7 h-7 rounded-lg bg-obsidian border border-line/80 flex items-center justify-center shrink-0 overflow-hidden">
+                  ${iconHtml(c, "w-6 h-6")}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-zinc-200 truncate">${c.ko}</div>
+                  <div class="text-[10px] text-zinc-500 truncate">${c.name}</div>
+                </div>
+              </div>
+              <div class="font-mono text-sm font-bold text-zinc-100 shrink-0">${formatNum(eq)}</div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderQuickView() {
+      const cur = getCurrency(state.quickCurrencyId);
+      const effDiv = getEffectiveDiv(cur.id);
+      const exDiv = getEffectiveDiv("exalted");
+      const exPerUnit = exDiv > 0 ? effDiv / exDiv : 0;
+
+      document.getElementById("quick-currency-icon").innerHTML = iconHtml(cur, "w-8 h-8");
+      document.getElementById("quick-currency-ko").textContent = cur.ko;
+      document.getElementById("quick-currency-en").textContent = cur.name;
+      document.getElementById("quick-unit-rate").textContent =
+        cur.id === "divine"
+          ? `1개 = ${formatNum(exPerUnit, 1)} Ex`
+          : `1개 = ${formatNum(effDiv)} Div · ${formatNum(exPerUnit, 1)} Ex`;
+
+      const inputEl = document.getElementById("input-quick-qty");
+      if (document.activeElement !== inputEl) {
+        inputEl.value = state.quickQty === "" ? "" : state.quickQty;
+      }
+
+      const chipsWrap = document.getElementById("quick-popular-chips");
+      chipsWrap.innerHTML = POPULAR_IDS.map(id => {
+        const c = getCurrency(id);
+        const active = c.id === state.quickCurrencyId;
+        return `
+          <button type="button" data-quick-pick="${c.id}"
+            class="tap-btn shrink-0 px-2.5 py-1.5 rounded-xl border flex items-center gap-1.5 text-xs font-medium transition ${active ? 'bg-divine/20 border-divine text-divine' : 'bg-obsidian border-line text-zinc-300 hover:border-divine/40'}">
+            <span class="w-4 h-4 flex items-center justify-center overflow-hidden shrink-0">${iconHtml(c, "w-4 h-4")}</span>
+            <span>${c.ko.replace(" 오브", "").replace("의 ", " ")}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderBundleView() {
+      const quickAddWrap = document.getElementById("bundle-quick-add");
+      quickAddWrap.innerHTML = POPULAR_IDS.slice(0, 8).map(id => {
+        const c = getCurrency(id);
+        return `
+          <button type="button" data-bundle-quick="${c.id}"
+            class="tap-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-panel2 border border-line hover:border-divine/50 flex items-center gap-1.5 text-xs font-medium text-zinc-200 transition">
+            <span class="w-4 h-4 flex items-center justify-center overflow-hidden shrink-0">${iconHtml(c, "w-4 h-4")}</span>
+            <span>+${c.ko.replace(" 오브", "")}</span>
+          </button>
+        `;
+      }).join("");
+
+      const badge = document.getElementById("bundle-badge");
+      if (state.bundleItems.length > 0) {
+        badge.textContent = state.bundleItems.length;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      const listWrap = document.getElementById("bundle-list");
+      if (state.bundleItems.length === 0) {
+        listWrap.innerHTML = `
+          <div class="rounded-2xl bg-panel/60 border border-dashed border-line p-5 text-center space-y-1.5">
+            <div class="text-xs font-semibold text-zinc-300">아직 담긴 커런시가 없어요</div>
+            <p class="text-[11px] text-zinc-500">위 빠른 추가 버튼을 누르거나 커런시를 검색해서 담아보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const exDiv = getEffectiveDiv("exalted");
+      listWrap.innerHTML = state.bundleItems.map((item, idx) => {
+        const c = getCurrency(item.id);
+        const subDiv = (Number(item.qty) || 0) * getEffectiveDiv(item.id);
+        const subEx = exDiv > 0 ? subDiv / exDiv : 0;
+        return `
+          <div class="rounded-2xl bg-panel border border-line p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-xl bg-obsidian border border-line flex items-center justify-center shrink-0 overflow-hidden">
+                ${iconHtml(c, "w-7 h-7")}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${c.ko}</div>
+                <div class="text-[11px] font-mono text-divine/90 truncate">${formatNum(subDiv)} Div · ${formatNum(subEx, 1)} Ex</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-bundle-dec="${idx}" class="tap-btn w-8 h-8 rounded-lg bg-panel2 border border-line text-zinc-200 font-bold text-sm flex items-center justify-center">−</button>
+              <input type="number" inputmode="decimal" step="any" min="0" value="${item.qty}" data-bundle-input="${idx}"
+                class="w-16 h-8 px-1.5 rounded-lg bg-obsidian border border-line focus:border-divine focus:outline-none text-center font-mono text-sm font-bold text-white" />
+              <button type="button" data-bundle-inc="${idx}" class="tap-btn w-8 h-8 rounded-lg bg-panel2 border border-line text-zinc-200 font-bold text-sm flex items-center justify-center">+</button>
+              <button type="button" data-bundle-del="${idx}" class="tap-btn w-8 h-8 rounded-lg bg-red-950/30 border border-red-900/40 text-red-400 flex items-center justify-center" aria-label="삭제">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderRatesView() {
+      const exPerDiv = getEffectiveDiv("exalted") > 0 ? 1 / getEffectiveDiv("exalted") : 0;
+      const chaosPerDiv = getEffectiveDiv("chaos") > 0 ? 1 / getEffectiveDiv("chaos") : 0;
+      const mirrorDiv = getEffectiveDiv("mirror");
+
+      document.getElementById("core-rate-pills").innerHTML = `
+        <div class="rounded-xl bg-obsidian border border-line/80 p-2.5 text-center">
+          <div class="text-[10px] text-zinc-400">1 Div → Chaos</div>
+          <div class="font-mono text-sm font-bold text-chaos mt-0.5">${formatNum(chaosPerDiv, 1)} c</div>
+        </div>
+        <div class="rounded-xl bg-obsidian border border-line/80 p-2.5 text-center">
+          <div class="text-[10px] text-zinc-400">1 Div → Exalted</div>
+          <div class="font-mono text-sm font-bold text-exalted mt-0.5">${formatNum(exPerDiv, 1)} ex</div>
+        </div>
+        <div class="rounded-xl bg-obsidian border border-line/80 p-2.5 text-center">
+          <div class="text-[10px] text-zinc-400">1 Mirror → Div</div>
+          <div class="font-mono text-sm font-bold text-mirror mt-0.5">${formatNum(mirrorDiv, 1)} div</div>
+        </div>
+      `;
+
+      const q = state.ratesSearch.trim().toLowerCase();
+      const filtered = state.currencies.filter(c => {
+        if (state.ratesCategory !== "ALL" && c.category !== state.ratesCategory) return false;
+        if (!q) return true;
+        return (
+          c.name.toLowerCase().includes(q) ||
+          c.ko.toLowerCase().includes(q) ||
+          (c.aliases && c.aliases.toLowerCase().includes(q)) ||
+          c.id.toLowerCase().includes(q)
+        );
+      });
+
+      const exDiv = getEffectiveDiv("exalted");
+      const listEl = document.getElementById("rates-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-zinc-500">검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(c => {
+        const effDiv = getEffectiveDiv(c.id);
+        const effEx = exDiv > 0 ? effDiv / exDiv : 0;
+        const isCustom = Object.prototype.hasOwnProperty.call(state.customRates, c.id);
+        const ch = c.change7d || 0;
+        const chColor = ch > 0 ? "text-emerald-400" : ch < 0 ? "text-rose-400" : "text-zinc-500";
+        const chText = ch === 0 ? "0%" : `${ch > 0 ? "+" : ""}${ch}%`;
+
+        return `
+          <button type="button" data-edit-rate="${c.id}"
+            class="tap-btn w-full rounded-2xl bg-panel border ${isCustom ? 'border-divine/60' : 'border-line'} p-3 flex items-center justify-between gap-2.5 text-left hover:border-divine/40 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-obsidian border border-line/80 flex items-center justify-center shrink-0 overflow-hidden">
+                ${iconHtml(c, "w-7 h-7")}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-white truncate">${c.ko}</span>
+                  ${isCustom ? '<span class="px-1.5 py-0.5 rounded bg-divine/20 text-divine text-[9px] font-bold">수정됨</span>' : ''}
+                </div>
+                <div class="text-[11px] text-zinc-500 truncate">${c.name}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-mono text-xs font-bold text-divine">${formatNum(effDiv)} Div</div>
+              <div class="flex items-center justify-end gap-1.5 text-[10px] font-mono mt-0.5">
+                <span class="text-zinc-400">${formatNum(effEx, 1)} Ex</span>
+                <span class="${chColor}">${chText}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderPickerList(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = state.currencies.filter(c => {
+        if (!q) return true;
+        return (
+          c.name.toLowerCase().includes(q) ||
+          c.ko.toLowerCase().includes(q) ||
+          (c.aliases && c.aliases.toLowerCase().includes(q)) ||
+          c.id.toLowerCase().includes(q)
+        );
+      });
+
+      const exDiv = getEffectiveDiv("exalted");
+      const wrap = document.getElementById("picker-list");
+      if (filtered.length === 0) {
+        wrap.innerHTML = `<div class="py-8 text-center text-xs text-zinc-500">일치하는 커런시가 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(c => {
+        const effDiv = getEffectiveDiv(c.id);
+        const effEx = exDiv > 0 ? effDiv / exDiv : 0;
+        return `
+          <button type="button" data-pick-id="${c.id}"
+            class="tap-btn w-full p-2.5 rounded-xl bg-panel2/60 hover:bg-panel2 border border-line/60 hover:border-divine/50 flex items-center justify-between gap-3 text-left transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-obsidian border border-line flex items-center justify-center shrink-0 overflow-hidden">
+                ${iconHtml(c, "w-7 h-7")}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white truncate">${c.ko}</div>
+                <div class="text-[11px] text-zinc-400 truncate">${c.name}</div>
+              </div>
+            </div>
+            <div class="text-right font-mono shrink-0">
+              <div class="text-xs font-bold text-divine">${formatNum(effDiv)} Div</div>
+              <div class="text-[10px] text-zinc-400">${formatNum(effEx, 1)} Ex</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderCustomConfigList(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = state.currencies.filter(c => {
+        if (!q) return true;
+        return (
+          c.name.toLowerCase().includes(q) ||
+          c.ko.toLowerCase().includes(q) ||
+          (c.aliases && c.aliases.toLowerCase().includes(q)) ||
+          c.id.toLowerCase().includes(q)
+        );
+      });
+
+      const wrap = document.getElementById("custom-config-list");
+      if (filtered.length === 0) {
+        wrap.innerHTML = `<div class="py-8 text-center text-xs text-zinc-500">일치하는 커런시가 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(c => {
+        const checked = state.otherCurrencyIds.includes(c.id);
+        return `
+          <button type="button" data-toggle-other="${c.id}"
+            class="tap-btn w-full p-2.5 rounded-xl border ${checked ? 'bg-divine/15 border-divine/60' : 'bg-panel2/50 border-line/60'} flex items-center justify-between gap-3 text-left transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-lg bg-obsidian border border-line flex items-center justify-center shrink-0 overflow-hidden">
+                ${iconHtml(c, "w-6 h-6")}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${c.ko}</div>
+                <div class="text-[10px] text-zinc-400 truncate">${c.name}</div>
+              </div>
+            </div>
+            <div class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${checked ? 'bg-divine border-divine text-obsidian' : 'border-zinc-600 text-transparent'}">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            </div>
+          </button>
+        `;
+      }).join("");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAll() {
+      const showMajor = state.activeTab !== "rates";
+      document.getElementById("major-result-section").classList.toggle("hidden", !showMajor);
+      document.getElementById("view-quick").classList.toggle("hidden", state.activeTab !== "quick");
+      document.getElementById("view-bundle").classList.toggle("hidden", state.activeTab !== "bundle");
+      document.getElementById("view-rates").classList.toggle("hidden", state.activeTab !== "rates");
+
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle("text-divine", active);
+        btn.classList.toggle("text-zinc-400", !active);
+      });
+
+      renderQuickView();
+      renderBundleView();
+      renderConversionSection();
+      renderRatesView();
+    }
+
+    function openPicker(mode) {
+      state.pickerMode = mode;
+      document.getElementById("picker-title").textContent =
+        mode === "bundle" ? "묶음에 추가할 커런시 선택" : "환산할 커런시 선택";
+      const searchEl = document.getElementById("input-picker-search");
+      searchEl.value = "";
+      renderPickerList("");
+      document.getElementById("modal-picker").classList.remove("hidden");
+      setTimeout(() => searchEl.focus(), 60);
+    }
+
+    function closePicker() {
+      document.getElementById("modal-picker").classList.add("hidden");
+    }
+
+    function addToBundle(id, qty = 1) {
+      const existing = state.bundleItems.find(x => x.id === id);
+      if (existing) {
+        existing.qty = Number((Number(existing.qty || 0) + qty).toFixed(4));
+      } else {
+        state.bundleItems.push({ id, qty });
+      }
+      renderAll();
+      const c = getCurrency(id);
+      showToast(`${c.ko} +${qty} 추가됨`);
+    }
+
+    function openEditRateModal(id) {
+      state.editingCurrencyId = id;
+      const c = getCurrency(id);
+      const effDiv = getEffectiveDiv(id);
+      document.getElementById("edit-rate-title").textContent = `${c.ko} 시세 수정`;
+      document.getElementById("edit-rate-sub").textContent = `${c.name} (기본값: ${formatNum(c.divineValue)} Div)`;
+      document.getElementById("input-edit-div").value = effDiv;
+      updateEditHint(effDiv);
+      document.getElementById("modal-edit-rate").classList.remove("hidden");
+    }
+
+    function updateEditHint(val) {
+      const v = Number(val);
+      const exDiv = getEffectiveDiv("exalted");
+      const chaosDiv = getEffectiveDiv("chaos");
+      const hint = document.getElementById("edit-rate-hint");
+      if (!Number.isFinite(v) || v <= 0) {
+        hint.textContent = "0보다 큰 숫자를 입력하세요.";
+        return;
+      }
+      const inChaos = chaosDiv > 0 ? v / chaosDiv : 0;
+      const inEx = exDiv > 0 ? v / exDiv : 0;
+      hint.textContent = `환산 참고: 약 ${formatNum(inChaos, 2)} Chaos · ${formatNum(inEx, 1)} Exalted`;
+    }
+
+    function applyNinjaJson(data) {
+      if (!data || !Array.isArray(data.lines)) return 0;
+      const lineMap = {};
+      data.lines.forEach(l => {
+        if (l && l.id && Number.isFinite(l.primaryValue) && l.primaryValue > 0) {
+          lineMap[l.id] = l;
+        }
+      });
+      let updated = 0;
+      state.currencies.forEach(c => {
+        if (lineMap[c.id]) {
+          c.divineValue = lineMap[c.id].primaryValue;
+          if (Number.isFinite(lineMap[c.id].volumePrimaryValue)) c.volume = lineMap[c.id].volumePrimaryValue;
+          if (lineMap[c.id].maxVolumeCurrency) c.maxVolumeCurrency = lineMap[c.id].maxVolumeCurrency;
+          if (lineMap[c.id].sparkline && Number.isFinite(lineMap[c.id].sparkline.totalChange)) {
+            c.change7d = Math.round(lineMap[c.id].sparkline.totalChange * 10) / 10;
+          }
+          updated++;
+        }
+      });
+      return updated;
+    }
+
+    function applyLocalPricesJson(data) {
+      if (!data || !Array.isArray(data.currencies)) return 0;
+      if (data.league) {
+        state.league = data.league;
+        document.getElementById("league-badge").textContent = data.league;
+      }
+      const map = {};
+      data.currencies.forEach(c => {
+        if (c && c.id && Number.isFinite(c.divineValue) && c.divineValue > 0) map[c.id] = c;
+      });
+      let updated = 0;
+      state.currencies.forEach(c => {
+        if (map[c.id]) {
+          c.divineValue = map[c.id].divineValue;
+          c.volume = map[c.id].volume ?? c.volume;
+          c.maxVolumeCurrency = map[c.id].maxVolumeCurrency ?? c.maxVolumeCurrency;
+          c.change7d = map[c.id].change7d ?? c.change7d;
+          if (map[c.id].image) c.image = map[c.id].image;
+          updated++;
+        }
+      });
+      return updated;
+    }
+
+    async function syncLiveRates(silent = false) {
+      const icon = document.getElementById("sync-icon");
+      icon.classList.add("animate-spin");
+      try {
+        const resp = await fetch(`./data/prices.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const count = applyLocalPricesJson(data);
+        if (count > 0) {
+          const ts = data.updatedAt ? new Date(data.updatedAt) : new Date();
+          const label = Number.isNaN(ts.getTime())
+            ? SNAPSHOT_DATE
+            : `${ts.getMonth() + 1}/${ts.getDate()} ${String(ts.getHours()).padStart(2, "0")}:${String(ts.getMinutes()).padStart(2, "0")}`;
+          document.getElementById("rates-meta-text").textContent = `자동 갱신 (${label}) · ${state.league} · poe.ninja`;
+          renderAll();
+          if (!silent) showToast(`최신 시세 ${count}종 동기화 완료!`);
+          return;
+        }
+        throw new Error("Empty prices.json");
+      } catch (err) {
+        if (!silent) showToast(`내장 시세(${SNAPSHOT_DATE}) 적용 중 · 시세표에서 직접 수정 가능`);
+      } finally {
+        icon.classList.remove("animate-spin");
+      }
+    }
+
+    function copyResultText() {
+      const totalDiv = getTotalDivine();
+      const top4Ids = getDynamicTop4Ids();
+      const lines = [`[PoE2 커런시 환산 · ${state.league}]`];
+      top4Ids.forEach(id => {
+        const c = getCurrency(id);
+        const cDiv = getEffectiveDiv(id);
+        const val = cDiv > 0 ? totalDiv / cDiv : 0;
+        lines.push(`${c.ko}: ${formatNum(val)}`);
+      });
+      lines.push(`분할: ${computeSmartSplit(totalDiv)}`);
+      const text = lines.join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("환산 결과 복사됨")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("환산 결과 복사됨");
+      } catch (e) {
+        showToast("복사에 실패했습니다");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        renderAll();
+      });
+    });
+
+    document.getElementById("btn-sync").addEventListener("click", () => syncLiveRates(false));
+    document.getElementById("btn-copy-result").addEventListener("click", copyResultText);
+
+    // Quick Convert controls
+    document.getElementById("btn-open-quick-picker").addEventListener("click", () => openPicker("quick"));
+    document.getElementById("input-quick-qty").addEventListener("input", (e) => {
+      const rawVal = e.target.value;
+      state.quickQty = rawVal === "" ? "" : Math.max(0, Number(rawVal));
+      renderConversionSection();
+    });
+    document.getElementById("btn-quick-minus").addEventListener("click", () => {
+      const curr = Number(state.quickQty) || 0;
+      state.quickQty = Math.max(0, Number((curr - 1).toFixed(4)));
+      renderAll();
+    });
+    document.getElementById("btn-quick-plus").addEventListener("click", () => {
+      const curr = Number(state.quickQty) || 0;
+      state.quickQty = Number((curr + 1).toFixed(4));
+      renderAll();
+    });
+    document.querySelectorAll(".quick-add-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const add = Number(btn.dataset.add);
+        const curr = Number(state.quickQty) || 0;
+        state.quickQty = Number((curr + add).toFixed(4));
+        renderAll();
+      });
+    });
+    document.getElementById("btn-quick-clear").addEventListener("click", () => {
+      state.quickQty = 0;
+      renderAll();
+    });
+    document.getElementById("quick-popular-chips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-quick-pick]");
+      if (!btn) return;
+      state.quickCurrencyId = btn.dataset.quickPick;
+      if (!state.quickQty || Number(state.quickQty) === 0) state.quickQty = 1;
+      renderAll();
+    });
+
+    // Bundle controls
+    document.getElementById("btn-open-bundle-picker").addEventListener("click", () => openPicker("bundle"));
+    document.getElementById("btn-bundle-clear").addEventListener("click", () => {
+      state.bundleItems = [];
+      renderAll();
+      showToast("묶음 목록을 비웠습니다");
+    });
+    document.getElementById("bundle-quick-add").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-bundle-quick]");
+      if (!btn) return;
+      addToBundle(btn.dataset.bundleQuick, 1);
+    });
+    document.getElementById("bundle-list").addEventListener("click", (e) => {
+      const dec = e.target.closest("[data-bundle-dec]");
+      if (dec) {
+        const idx = Number(dec.dataset.bundleDec);
+        if (state.bundleItems[idx]) {
+          state.bundleItems[idx].qty = Math.max(0, Number((Number(state.bundleItems[idx].qty || 0) - 1).toFixed(4)));
+          renderAll();
+        }
+        return;
+      }
+      const inc = e.target.closest("[data-bundle-inc]");
+      if (inc) {
+        const idx = Number(inc.dataset.bundleInc);
+        if (state.bundleItems[idx]) {
+          state.bundleItems[idx].qty = Number((Number(state.bundleItems[idx].qty || 0) + 1).toFixed(4));
+          renderAll();
+        }
+        return;
+      }
+      const del = e.target.closest("[data-bundle-del]");
+      if (del) {
+        const idx = Number(del.dataset.bundleDel);
+        state.bundleItems.splice(idx, 1);
+        renderAll();
+      }
+    });
+    document.getElementById("bundle-list").addEventListener("input", (e) => {
+      const inp = e.target.closest("[data-bundle-input]");
+      if (!inp) return;
+      const idx = Number(inp.dataset.bundleInput);
+      if (state.bundleItems[idx]) {
+        state.bundleItems[idx].qty = inp.value === "" ? 0 : Math.max(0, Number(inp.value));
+        renderConversionSection();
+      }
+    });
+
+    // Picker modal
+    document.getElementById("btn-close-picker").addEventListener("click", closePicker);
+    document.getElementById("modal-picker").addEventListener("click", (e) => {
+      if (e.target.id === "modal-picker") closePicker();
+    });
+    document.getElementById("input-picker-search").addEventListener("input", (e) => {
+      renderPickerList(e.target.value);
+    });
+    document.getElementById("picker-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pick-id]");
+      if (!btn) return;
+      const id = btn.dataset.pickId;
+      closePicker();
+      if (state.pickerMode === "bundle") {
+        addToBundle(id, 1);
+      } else {
+        state.quickCurrencyId = id;
+        if (!state.quickQty || Number(state.quickQty) === 0) state.quickQty = 1;
+        renderAll();
+      }
+    });
+
+    // Custom Other Currencies Config Modal
+    document.getElementById("btn-open-custom-config").addEventListener("click", () => {
+      const s = document.getElementById("input-custom-search");
+      s.value = "";
+      renderCustomConfigList("");
+      document.getElementById("modal-custom-config").classList.remove("hidden");
+    });
+    document.getElementById("btn-close-custom-config").addEventListener("click", () => {
+      document.getElementById("modal-custom-config").classList.add("hidden");
+    });
+    document.getElementById("btn-done-custom-config").addEventListener("click", () => {
+      document.getElementById("modal-custom-config").classList.add("hidden");
+      showToast(`기타 커런시 ${state.otherCurrencyIds.length}종 저장됨`);
+    });
+    document.getElementById("modal-custom-config").addEventListener("click", (e) => {
+      if (e.target.id === "modal-custom-config") document.getElementById("modal-custom-config").classList.add("hidden");
+    });
+    document.getElementById("input-custom-search").addEventListener("input", (e) => {
+      renderCustomConfigList(e.target.value);
+    });
+    document.getElementById("btn-reset-custom-list").addEventListener("click", () => {
+      state.otherCurrencyIds = [...DEFAULT_CUSTOM_IDS];
+      saveOtherCurrencies();
+      renderCustomConfigList(document.getElementById("input-custom-search").value);
+      renderConversionSection();
+      showToast("기타 커런시를 기본값으로 복원했습니다");
+    });
+    document.getElementById("custom-config-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-toggle-other]");
+      if (!btn) return;
+      const id = btn.dataset.toggleOther;
+      const idx = state.otherCurrencyIds.indexOf(id);
+      if (idx >= 0) {
+        state.otherCurrencyIds.splice(idx, 1);
+      } else {
+        state.otherCurrencyIds.push(id);
+      }
+      saveOtherCurrencies();
+      renderCustomConfigList(document.getElementById("input-custom-search").value);
+      renderConversionSection();
+    });
+
+    // Rates tab controls
+    document.getElementById("input-rates-search").addEventListener("input", (e) => {
+      state.ratesSearch = e.target.value;
+      renderRatesView();
+    });
+    document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.ratesCategory = btn.dataset.cat;
+        document.querySelectorAll(".cat-filter-btn").forEach(b => {
+          const active = b.dataset.cat === state.ratesCategory;
+          b.className = active
+            ? "cat-filter-btn tap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-divine text-obsidian"
+            : "cat-filter-btn tap-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-panel2 text-zinc-300 border border-line";
+        });
+        renderRatesView();
+      });
+    });
+    document.getElementById("rates-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-edit-rate]");
+      if (!btn) return;
+      openEditRateModal(btn.dataset.editRate);
+    });
+    document.getElementById("btn-reset-rates").addEventListener("click", () => {
+      state.customRates = {};
+      saveCustomRates();
+      renderAll();
+      showToast("모든 커스텀 시세를 기본값으로 복원했습니다");
+    });
+
+    // Edit rate modal
+    document.getElementById("btn-close-edit-rate").addEventListener("click", () => {
+      document.getElementById("modal-edit-rate").classList.add("hidden");
+    });
+    document.getElementById("modal-edit-rate").addEventListener("click", (e) => {
+      if (e.target.id === "modal-edit-rate") document.getElementById("modal-edit-rate").classList.add("hidden");
+    });
+    document.getElementById("input-edit-div").addEventListener("input", (e) => {
+      updateEditHint(e.target.value);
+    });
+    document.getElementById("btn-save-single-rate").addEventListener("click", () => {
+      const val = Number(document.getElementById("input-edit-div").value);
+      if (!Number.isFinite(val) || val <= 0) {
+        showToast("0보다 큰 숫자를 입력하세요");
+        return;
+      }
+      state.customRates[state.editingCurrencyId] = val;
+      saveCustomRates();
+      document.getElementById("modal-edit-rate").classList.add("hidden");
+      renderAll();
+      showToast("커스텀 시세가 저장되었습니다");
+    });
+    document.getElementById("btn-revert-single-rate").addEventListener("click", () => {
+      delete state.customRates[state.editingCurrencyId];
+      saveCustomRates();
+      document.getElementById("modal-edit-rate").classList.add("hidden");
+      renderAll();
+      showToast("기본 시세로 복원되었습니다");
+    });
+
+    // JSON Import modal
+    document.getElementById("btn-open-import").addEventListener("click", () => {
+      document.getElementById("input-import-json").value = "";
+      document.getElementById("modal-import").classList.remove("hidden");
+    });
+    document.getElementById("btn-close-import").addEventListener("click", () => {
+      document.getElementById("modal-import").classList.add("hidden");
+    });
+    document.getElementById("modal-import").addEventListener("click", (e) => {
+      if (e.target.id === "modal-import") document.getElementById("modal-import").classList.add("hidden");
+    });
+    document.getElementById("btn-apply-import").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("input-import-json").value);
+        const count = applyNinjaJson(parsed);
+        if (count > 0) {
+          document.getElementById("modal-import").classList.add("hidden");
+          document.getElementById("rates-meta-text").textContent = `사용자 JSON 적용 (${count}종)`;
+          renderAll();
+          showToast(`${count}종 시세가 업데이트되었습니다`);
+        } else {
+          showToast("유효한 poe.ninja lines 데이터를 찾지 못했습니다");
+        }
+      } catch (e) {
+        showToast("올바른 JSON 형식이 아닙니다");
+      }
+    });
+
+    // Init
+    renderAll();
+    if (window.lucide) lucide.createIcons();
+    syncLiveRates(true);
+  </script>
+</body>
+</html>
