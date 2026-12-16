@@ -1,6 +1,6 @@
 {
   "league": "Conquerors of Wraeclast",
-  "updatedAt": "2026-12-16T05:51:45Z",
+  "updatedAt": "2026-12-16T06:30:43Z",
   "source": "poe.ninja",
   "core": {
     "items": [
@@ -27,8 +27,8 @@
       }
     ],
     "rates": {
-      "exalted": 195.7,
-      "chaos": 34.36
+      "exalted": 195.1,
+      "chaos": 34.38
     },
     "primary": "divine",
     "secondary": "chaos"
@@ -39,10 +39,10 @@
       "name": "Chaos Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
-      "divineValue": 0.02911,
-      "volume": 52238,
+      "divineValue": 0.02908,
+      "volume": 51702,
       "maxVolumeCurrency": "divine",
-      "change7d": -47.8
+      "change7d": -47.9
     },
     {
       "id": "divine",
@@ -50,507 +50,507 @@
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencymodvalues.webp",
       "divineValue": 1,
-      "volume": 52238,
+      "volume": 51702,
       "maxVolumeCurrency": "chaos",
-      "change7d": 89.7
+      "change7d": 91.0
     },
     {
       "id": "exalted",
       "name": "Exalted Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
-      "divineValue": 0.005109,
-      "volume": 12991,
+      "divineValue": 0.005127,
+      "volume": 13026,
       "maxVolumeCurrency": "divine",
-      "change7d": -80.1
+      "change7d": -80.5
     },
     {
       "id": "mirror",
       "name": "Mirror of Kalandra",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyduplicate.webp",
-      "divineValue": 753.3,
-      "volume": 4771,
+      "divineValue": 767.8,
+      "volume": 5886,
       "maxVolumeCurrency": "divine",
-      "change7d": 372.3
+      "change7d": 312.8
     },
     {
       "id": "hinekoras-lock",
       "name": "Hinekora's Lock",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/hinekoraslock.webp",
-      "divineValue": 232.4,
-      "volume": 4763,
+      "divineValue": 230.9,
+      "volume": 5119,
       "maxVolumeCurrency": "divine",
-      "change7d": 811.2
+      "change7d": 778.5
     },
     {
       "id": "perfect-jewellers-orb",
       "name": "Perfect Jeweller's Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers03.webp",
-      "divineValue": 0.8954,
-      "volume": 3343,
+      "divineValue": 0.8605,
+      "volume": 3275,
       "maxVolumeCurrency": "chaos",
-      "change7d": 52.1
+      "change7d": 43.2
     },
     {
       "id": "perfect-exalted-orb",
       "name": "Perfect Exalted Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
-      "divineValue": 1.27,
-      "volume": 2158,
+      "divineValue": 1.26,
+      "volume": 2109,
       "maxVolumeCurrency": "chaos",
-      "change7d": 163.0
+      "change7d": 203.8
     },
     {
       "id": "annul",
       "name": "Orb of Annulment",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/annullorb.webp",
-      "divineValue": 0.1664,
-      "volume": 1550,
+      "divineValue": 0.1703,
+      "volume": 1612,
       "maxVolumeCurrency": "divine",
-      "change7d": -13.7
+      "change7d": -8.4
     },
     {
       "id": "fracturing-orb",
       "name": "Fracturing Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/fracturingorb.webp",
-      "divineValue": 1.66,
-      "volume": 1252,
+      "divineValue": 1.65,
+      "volume": 1243,
       "maxVolumeCurrency": "chaos",
-      "change7d": 185.3
+      "change7d": 112.6
     },
     {
       "id": "perfect-orb-of-augmentation",
       "name": "Perfect Orb of Augmentation",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp",
-      "divineValue": 0.165,
-      "volume": 1153,
+      "divineValue": 0.1657,
+      "volume": 1197,
       "maxVolumeCurrency": "divine",
-      "change7d": 11.3
+      "change7d": 12.3
     },
     {
       "id": "perfect-chaos-orb",
       "name": "Perfect Chaos Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
-      "divineValue": 0.7816,
-      "volume": 791.7,
-      "maxVolumeCurrency": "chaos",
-      "change7d": 203.1
-    },
-    {
-      "id": "greater-chaos-orb",
-      "name": "Greater Chaos Orb",
-      "category": "Currency",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
-      "divineValue": 0.0821,
-      "volume": 762.5,
-      "maxVolumeCurrency": "chaos",
-      "change7d": 3.5
+      "divineValue": 0.8788,
+      "volume": 860.5,
+      "maxVolumeCurrency": "divine",
+      "change7d": 14.6
     },
     {
       "id": "chance",
       "name": "Orb of Chance",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetounique.webp",
-      "divineValue": 0.08104,
-      "volume": 750.0,
+      "divineValue": 0.08516,
+      "volume": 774.4,
       "maxVolumeCurrency": "chaos",
-      "change7d": 186.1
+      "change7d": 220.2
+    },
+    {
+      "id": "greater-chaos-orb",
+      "name": "Greater Chaos Orb",
+      "category": "Currency",
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollrare.webp",
+      "divineValue": 0.08222,
+      "volume": 738.5,
+      "maxVolumeCurrency": "chaos",
+      "change7d": 5.5
     },
     {
       "id": "greater-exalted-orb",
       "name": "Greater Exalted Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtorare.webp",
-      "divineValue": 0.07045,
-      "volume": 625.1,
+      "divineValue": 0.06642,
+      "volume": 576.1,
       "maxVolumeCurrency": "chaos",
-      "change7d": -2.0
+      "change7d": -12.2
     },
     {
       "id": "scrap",
       "name": "Armourer's Scrap",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyarmourquality.webp",
-      "divineValue": 0.01092,
-      "volume": 553.8,
+      "divineValue": 0.01069,
+      "volume": 529.9,
       "maxVolumeCurrency": "exalted",
-      "change7d": 700.0
+      "change7d": 981.3
     },
     {
       "id": "vaal-cultivation-orb",
       "name": "Vaal Cultivation Orb",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionhistoricvaalorb.webp",
-      "divineValue": 0.6737,
-      "volume": 278.6,
+      "divineValue": 0.6836,
+      "volume": 287.5,
       "maxVolumeCurrency": "chaos",
-      "change7d": 64.8
+      "change7d": 213.4
     },
     {
       "id": "gcp",
       "name": "Gemcutter's Prism",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencygemquality.webp",
-      "divineValue": 0.01773,
-      "volume": 255.9,
+      "divineValue": 0.01762,
+      "volume": 252.1,
       "maxVolumeCurrency": "chaos",
-      "change7d": 25.9
+      "change7d": 28.0
     },
     {
       "id": "perfect-orb-of-transmutation",
       "name": "Perfect Orb of Transmutation",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp",
-      "divineValue": 0.07263,
-      "volume": 224.7,
+      "divineValue": 0.06903,
+      "volume": 209.3,
       "maxVolumeCurrency": "chaos",
-      "change7d": 5.1
-    },
-    {
-      "id": "greater-jewellers-orb",
-      "name": "Greater Jeweller's Orb",
-      "category": "Currency",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers02.webp",
-      "divineValue": 0.03025,
-      "volume": 211.0,
-      "maxVolumeCurrency": "exalted",
-      "change7d": -1.9
+      "change7d": 32.9
     },
     {
       "id": "whetstone",
       "name": "Blacksmith's Whetstone",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyweaponquality.webp",
-      "divineValue": 0.007184,
-      "volume": 208.9,
+      "divineValue": 0.007191,
+      "volume": 202.1,
       "maxVolumeCurrency": "exalted",
-      "change7d": 252.6
+      "change7d": 240.6
+    },
+    {
+      "id": "greater-jewellers-orb",
+      "name": "Greater Jeweller's Orb",
+      "category": "Currency",
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers02.webp",
+      "divineValue": 0.02965,
+      "volume": 201.4,
+      "maxVolumeCurrency": "exalted",
+      "change7d": -9.0
     },
     {
       "id": "alch",
       "name": "Orb of Alchemy",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetorare.webp",
-      "divineValue": 0.006368,
-      "volume": 184.7,
+      "divineValue": 0.006436,
+      "volume": 190.1,
       "maxVolumeCurrency": "exalted",
-      "change7d": 150.3
+      "change7d": 172.4
     },
     {
       "id": "crystallised-corruption",
       "name": "Crystallised Corruption",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncrystallisedcorruption.webp",
-      "divineValue": 0.5384,
-      "volume": 174.5,
+      "divineValue": 0.5478,
+      "volume": 182.7,
       "maxVolumeCurrency": "chaos",
-      "change7d": 824.9
+      "change7d": 841.8
     },
     {
       "id": "vaal-blacksmiths-infuser",
       "name": "Vaal Blacksmith's Infuser",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaalblacksmithswhetstone.webp",
-      "divineValue": 0.4306,
-      "volume": 153.0,
+      "divineValue": 0.4498,
+      "volume": 157.2,
       "maxVolumeCurrency": "chaos",
-      "change7d": 78.5
-    },
-    {
-      "id": "perfect-regal-orb",
-      "name": "Perfect Regal Orb",
-      "category": "Currency",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
-      "divineValue": 0.1059,
-      "volume": 124.4,
-      "maxVolumeCurrency": "chaos",
-      "change7d": 13.2
+      "change7d": 95.8
     },
     {
       "id": "vaal",
       "name": "Vaal Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyvaal.webp",
-      "divineValue": 0.007512,
-      "volume": 124.2,
+      "divineValue": 0.007889,
+      "volume": 129.5,
       "maxVolumeCurrency": "exalted",
-      "change7d": 441.0
+      "change7d": 436.8
+    },
+    {
+      "id": "perfect-regal-orb",
+      "name": "Perfect Regal Orb",
+      "category": "Currency",
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
+      "divineValue": 0.1052,
+      "volume": 121.4,
+      "maxVolumeCurrency": "chaos",
+      "change7d": 1.5
     },
     {
       "id": "orb-of-extraction",
       "name": "Orb of Extraction",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionsocketableextractorcurrency.webp",
-      "divineValue": 0.8908,
-      "volume": 100.4,
+      "divineValue": 0.8765,
+      "volume": 90.72,
       "maxVolumeCurrency": "chaos",
-      "change7d": 465.2
+      "change7d": 400.3
     },
     {
       "id": "architects-orb",
       "name": "Architect's Orb",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursiongreatervaalorb.webp",
-      "divineValue": 0.2547,
-      "volume": 80.02,
+      "divineValue": 0.2492,
+      "volume": 82.27,
       "maxVolumeCurrency": "chaos",
-      "change7d": 150.0
+      "change7d": 144.8
     },
     {
       "id": "vaal-armourers-infuser",
       "name": "Vaal Armourer's Infuser",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaakarmourersscrap.webp",
-      "divineValue": 0.1312,
-      "volume": 78.63,
+      "divineValue": 0.1323,
+      "volume": 80.1,
       "maxVolumeCurrency": "chaos",
-      "change7d": 17.5
+      "change7d": 19.0
     },
     {
       "id": "vaal-catalysing-infuser",
       "name": "Vaal Catalysing Infuser",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaalcatalyst.webp",
-      "divineValue": 0.6008,
-      "volume": 61.78,
-      "maxVolumeCurrency": "chaos",
-      "change7d": 244.0
-    },
-    {
-      "id": "regal",
-      "name": "Regal Orb",
-      "category": "Currency",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
-      "divineValue": 0.003749,
-      "volume": 61.28,
-      "maxVolumeCurrency": "exalted",
-      "change7d": 104.4
+      "divineValue": 0.6706,
+      "volume": 76.67,
+      "maxVolumeCurrency": "divine",
+      "change7d": 34.1
     },
     {
       "id": "bauble",
       "name": "Glassblower's Bauble",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyflaskquality.webp",
-      "divineValue": 0.009971,
-      "volume": 57.96,
+      "divineValue": 0.0104,
+      "volume": 60.34,
       "maxVolumeCurrency": "exalted",
-      "change7d": 422.9
+      "change7d": 449.7
     },
     {
-      "id": "greater-orb-of-transmutation",
-      "name": "Greater Orb of Transmutation",
+      "id": "regal",
+      "name": "Regal Orb",
       "category": "Currency",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp",
-      "divineValue": 0.004491,
-      "volume": 44.34,
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
+      "divineValue": 0.003855,
+      "volume": 60.22,
       "maxVolumeCurrency": "exalted",
-      "change7d": 119.9
+      "change7d": 149.4
     },
     {
       "id": "artificers",
       "name": "Artificer's Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddequipmentsocket.webp",
-      "divineValue": 0.004775,
-      "volume": 38.57,
+      "divineValue": 0.005221,
+      "volume": 42.42,
       "maxVolumeCurrency": "exalted",
-      "change7d": 129.9
+      "change7d": 160.9
+    },
+    {
+      "id": "greater-orb-of-transmutation",
+      "name": "Greater Orb of Transmutation",
+      "category": "Currency",
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp",
+      "divineValue": 0.004459,
+      "volume": 42.28,
+      "maxVolumeCurrency": "exalted",
+      "change7d": 119.6
     },
     {
       "id": "core-destabiliser",
       "name": "Core Destabiliser",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncoredestabliser.webp",
-      "divineValue": 0.149,
-      "volume": 38.4,
+      "divineValue": 0.1529,
+      "volume": 41.33,
       "maxVolumeCurrency": "chaos",
-      "change7d": 207.1
+      "change7d": 215.4
     },
     {
       "id": "greater-regal-orb",
       "name": "Greater Regal Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorare.webp",
-      "divineValue": 0.01105,
-      "volume": 31.99,
+      "divineValue": 0.01079,
+      "volume": 30.73,
       "maxVolumeCurrency": "exalted",
-      "change7d": 11.8
+      "change7d": 22.8
     },
     {
       "id": "greater-orb-of-augmentation",
       "name": "Greater Orb of Augmentation",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp",
-      "divineValue": 0.002179,
-      "volume": 30.34,
+      "divineValue": 0.00209,
+      "volume": 29.53,
       "maxVolumeCurrency": "exalted",
-      "change7d": 10.2
+      "change7d": -59.8
     },
     {
       "id": "etcher",
       "name": "Arcanist's Etcher",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyweaponmagicquality.webp",
-      "divineValue": 0.003784,
-      "volume": 22.82,
+      "divineValue": 0.003981,
+      "volume": 23.63,
       "maxVolumeCurrency": "exalted",
-      "change7d": 285.8
+      "change7d": 316.6
     },
     {
       "id": "aug",
       "name": "Orb of Augmentation",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddmodtomagic.webp",
-      "divineValue": 0.0004876,
-      "volume": 17.43,
+      "divineValue": 0.0005082,
+      "volume": 17.38,
       "maxVolumeCurrency": "exalted",
-      "change7d": 295.8
+      "change7d": 253.4
     },
     {
       "id": "transmute",
       "name": "Orb of Transmutation",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagic.webp",
-      "divineValue": 0.0004913,
-      "volume": 8.61,
+      "divineValue": 0.00049,
+      "volume": 7.85,
       "maxVolumeCurrency": "exalted",
-      "change7d": 170.7
+      "change7d": 95.8
     },
     {
       "id": "cryptic-key",
       "name": "Cryptic Key",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/strongboxskeletonkey.webp",
-      "divineValue": 0.08488,
-      "volume": 6.85,
+      "divineValue": 0.08725,
+      "volume": 7.37,
       "maxVolumeCurrency": "exalted",
-      "change7d": 211.6
-    },
-    {
-      "id": "chance-shard",
-      "name": "Chance Shard",
-      "category": "Currency",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetouniqueshard.webp",
-      "divineValue": 0.006477,
-      "volume": 3.82,
-      "maxVolumeCurrency": "exalted",
-      "change7d": 208.8
-    },
-    {
-      "id": "wisdom",
-      "name": "Scroll of Wisdom",
-      "category": "Currency",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyidentification.webp",
-      "divineValue": 5.441e-05,
-      "volume": 3.09,
-      "maxVolumeCurrency": "exalted",
-      "change7d": 127.2
+      "change7d": 239.1
     },
     {
       "id": "kamasas-orb-of-sacrifice",
       "name": "Kamasa's Orb of Sacrifice",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb3.webp",
-      "divineValue": 0.1297,
-      "volume": 3.07,
+      "divineValue": 0.1388,
+      "volume": 4.35,
       "maxVolumeCurrency": "chaos",
-      "change7d": 41.8
+      "change7d": 112.1
+    },
+    {
+      "id": "chance-shard",
+      "name": "Chance Shard",
+      "category": "Currency",
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetouniqueshard.webp",
+      "divineValue": 0.006593,
+      "volume": 3.65,
+      "maxVolumeCurrency": "exalted",
+      "change7d": 213.4
     },
     {
       "id": "lesser-jewellers-orb",
       "name": "Lesser Jeweller's Orb",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyrerollsocketnumbers01.webp",
-      "divineValue": 0.0006295,
-      "volume": 2.91,
+      "divineValue": 0.0007508,
+      "volume": 3.24,
       "maxVolumeCurrency": "exalted",
-      "change7d": -79.3
+      "change7d": -70.2
+    },
+    {
+      "id": "wisdom",
+      "name": "Scroll of Wisdom",
+      "category": "Currency",
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyidentification.webp",
+      "divineValue": 5.758e-05,
+      "volume": 2.47,
+      "maxVolumeCurrency": "exalted",
+      "change7d": 159.9
     },
     {
       "id": "ancient-infuser",
       "name": "Ancient Infuser",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursionancientinfusion.webp",
-      "divineValue": 0.02869,
-      "volume": 2.16,
+      "divineValue": 0.02703,
+      "volume": 2.08,
       "maxVolumeCurrency": "exalted",
-      "change7d": 413.5
+      "change7d": 379.4
     },
     {
       "id": "vaal-arcanists-infuser",
       "name": "Vaal Arcanist's Infuser",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/vaalarcanistsetcher.webp",
-      "divineValue": 0.01512,
-      "volume": 0.975,
+      "divineValue": 0.01488,
+      "volume": 1.05,
       "maxVolumeCurrency": "exalted",
-      "change7d": 10.9
+      "change7d": 8.9
     },
     {
       "id": "kopecs-orb-of-sacrifice",
       "name": "Kopec's Orb of Sacrifice",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb2.webp",
-      "divineValue": 0.03988,
-      "volume": 0.585,
+      "divineValue": 0.04484,
+      "volume": 0.6502,
       "maxVolumeCurrency": "exalted",
-      "change7d": 56.1
-    },
-    {
-      "id": "yuguls-orb-of-sacrifice",
-      "name": "Yugul's Orb of Sacrifice",
-      "category": "Vaal",
-      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb4.webp",
-      "divineValue": 0.02407,
-      "volume": 0.1805,
-      "maxVolumeCurrency": "exalted",
-      "change7d": 117.4
+      "change7d": 74.9
     },
     {
       "id": "yaomacs-orb-of-sacrifice",
       "name": "Yaomac's Orb of Sacrifice",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb1.webp",
-      "divineValue": 0.0175,
-      "volume": 0.178,
+      "divineValue": 0.01689,
+      "volume": 0.1914,
       "maxVolumeCurrency": "exalted",
-      "change7d": 3.2
+      "change7d": 21.6
+    },
+    {
+      "id": "yuguls-orb-of-sacrifice",
+      "name": "Yugul's Orb of Sacrifice",
+      "category": "Vaal",
+      "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/incursioncorruptionorb4.webp",
+      "divineValue": 0.02458,
+      "volume": 0.1803,
+      "maxVolumeCurrency": "exalted",
+      "change7d": 155.8
     },
     {
       "id": "artificers-shard",
       "name": "Artificer's Shard",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyaddequipmentsocketshard.webp",
-      "divineValue": 0.00287,
-      "volume": 0.1201,
+      "divineValue": 0.002887,
+      "volume": 0.1333,
       "maxVolumeCurrency": "exalted",
-      "change7d": 136.5
+      "change7d": 143.4
     },
     {
       "id": "vaal-siphoner",
       "name": "Vaal Siphoner",
       "category": "Vaal",
       "image": "https://assets.poe.ninja/poe2/items/incubatorstackable/incursionvaalsiphoner.webp",
-      "divineValue": 0.004738,
-      "volume": 0.03396,
-      "maxVolumeCurrency": "chaos",
-      "change7d": -71.5
+      "divineValue": 0.0007801,
+      "volume": 0.005981,
+      "maxVolumeCurrency": "exalted",
+      "change7d": -81.0
     },
     {
       "id": "regal-shard",
       "name": "Regal Shard",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgrademagictorareshard.webp",
-      "divineValue": 0.0005677,
-      "volume": 0.001703,
+      "divineValue": 0.0005696,
+      "volume": 0.001709,
       "maxVolumeCurrency": "exalted",
       "change7d": 0.0
     },
@@ -559,10 +559,10 @@
       "name": "Transmutation Shard",
       "category": "Currency",
       "image": "https://assets.poe.ninja/poe2/items/stackablecurrency/currencyupgradetomagicshard.webp",
-      "divineValue": 0.001703,
-      "volume": 0.0008515,
+      "divineValue": 0.001709,
+      "volume": 0.0008544,
       "maxVolumeCurrency": "exalted",
-      "change7d": 162.5
+      "change7d": 114.3
     }
   ]
 }
