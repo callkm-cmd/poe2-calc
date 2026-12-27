@@ -53,6 +53,7 @@
     .gold-glow {
       background: radial-gradient(120% 100% at 50% 0%, rgba(230, 184, 92, 0.15) 0%, rgba(21, 19, 26, 0.98) 65%);
     }
+    html, body, button, input { touch-action: manipulation; }
     .tap-btn:active { transform: scale(0.96); }
   </style>
 </head>
@@ -589,8 +590,14 @@
     function saveFavorites() { try { localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(state.favoriteIds)); } catch (e) {} }
     function saveLang() { try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (e) {} }
 
+    let currencyMap = new Map();
+    function rebuildCurrencyMap() {
+      currencyMap = new Map(state.currencies.map(c => [c.id, c]));
+    }
+    rebuildCurrencyMap();
+
     function getCurrency(id) {
-      return state.currencies.find(c => c.id === id) || state.currencies[0];
+      return currencyMap.get(id) || state.currencies[0];
     }
 
     function compareByMarketActivity(a, b) {
@@ -829,7 +836,7 @@
                 <span class="text-[11px] ${accent.text} font-medium leading-tight truncate">${primaryName(c)}</span>
                 ${isTopPair ? `<span class="px-1 py-0.2 rounded bg-divine/20 text-divine text-[9px] font-bold shrink-0">${t("topBadge")}</span>` : ''}
               </div>
-              <div class="text-[17px] font-bold font-mono text-white leading-tight truncate mt-0.5">${formatNum(val)}</div>
+              <div data-top4-val="${id}" class="text-[17px] font-bold font-mono text-white leading-tight truncate mt-0.5">${formatNum(val)}</div>
             </div>
           </div>
         `;
@@ -863,11 +870,41 @@
                   <div class="text-[10px] text-zinc-500 truncate">${secondaryName(c)}</div>
                 </div>
               </div>
-              <div class="font-mono text-sm font-bold text-zinc-100 shrink-0">${formatNum(eq)}</div>
+              <div data-other-val="${id}" class="font-mono text-sm font-bold text-zinc-100 shrink-0">${formatNum(eq)}</div>
             </div>
           `;
         }).join("");
       }
+    }
+
+    function updateConversionValuesOnly() {
+      const totalDiv = getTotalDivine();
+      const titleEl = document.getElementById("result-title");
+      if (state.activeTab === "bundle") {
+        titleEl.textContent = state.lang === "en"
+          ? `Bundle Total (${state.bundleItems.length} items)`
+          : `커런시 환산 · 묶음 총합 (${state.bundleItems.length}종)`;
+      } else {
+        const selected = getCurrency(state.quickCurrencyId);
+        const q = Number(state.quickQty) || 0;
+        titleEl.textContent = `${t("convTitle")} · ${formatNum(q)} ${primaryName(selected)}`;
+      }
+      const top4Nodes = document.querySelectorAll("#top4-grid [data-top4-val]");
+      if (top4Nodes.length === 0) {
+        renderConversionSection();
+        return;
+      }
+      top4Nodes.forEach(el => {
+        const cDiv = getEffectiveDiv(el.dataset.top4Val);
+        const val = cDiv > 0 ? totalDiv / cDiv : 0;
+        el.textContent = formatNum(val);
+      });
+      document.getElementById("out-split").textContent = computeSmartSplit(totalDiv);
+      document.querySelectorAll("#custom-secondary-list [data-other-val]").forEach(el => {
+        const cDiv = getEffectiveDiv(el.dataset.otherVal);
+        const eq = cDiv > 0 ? totalDiv / cDiv : 0;
+        el.textContent = formatNum(eq);
+      });
     }
 
     function renderQuickView() {
@@ -1171,10 +1208,15 @@
         btn.classList.toggle("text-zinc-400", !active);
       });
 
-      renderQuickView();
-      renderBundleView();
-      renderConversionSection();
-      renderRatesView();
+      if (state.activeTab === "quick") {
+        renderQuickView();
+        renderConversionSection();
+      } else if (state.activeTab === "bundle") {
+        renderBundleView();
+        renderConversionSection();
+      } else if (state.activeTab === "rates") {
+        renderRatesView();
+      }
     }
 
     function openPicker(mode) {
@@ -1295,6 +1337,7 @@
           updated++;
         }
       });
+      rebuildCurrencyMap();
       return updated;
     }
 
@@ -1397,40 +1440,41 @@
         e.target.select();
       }
     });
+    function setQuickQtyFast(val) {
+      state.quickQty = val;
+      quickQtyInput.value = val;
+      updateConversionValuesOnly();
+    }
     quickQtyInput.addEventListener("blur", (e) => {
       if (e.target.value === "") {
         e.target.value = "0";
         state.quickQty = 0;
-        renderConversionSection();
+        updateConversionValuesOnly();
       }
     });
     quickQtyInput.addEventListener("input", (e) => {
       const rawVal = e.target.value;
       state.quickQty = rawVal === "" ? "" : Math.max(0, Number(rawVal));
-      renderConversionSection();
+      updateConversionValuesOnly();
     });
 
     document.getElementById("btn-quick-minus").addEventListener("click", () => {
       const curr = Number(state.quickQty) || 0;
-      state.quickQty = Math.max(0, Number((curr - 1).toFixed(4)));
-      renderAll();
+      setQuickQtyFast(Math.max(0, Number((curr - 1).toFixed(4))));
     });
     document.getElementById("btn-quick-plus").addEventListener("click", () => {
       const curr = Number(state.quickQty) || 0;
-      state.quickQty = Number((curr + 1).toFixed(4));
-      renderAll();
+      setQuickQtyFast(Number((curr + 1).toFixed(4)));
     });
     document.querySelectorAll(".quick-add-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const add = Number(btn.dataset.add);
         const curr = Number(state.quickQty) || 0;
-        state.quickQty = Number((curr + add).toFixed(4));
-        renderAll();
+        setQuickQtyFast(Number((curr + add).toFixed(4)));
       });
     });
     document.getElementById("btn-quick-clear").addEventListener("click", () => {
-      state.quickQty = 0;
-      renderAll();
+      setQuickQtyFast(0);
     });
 
     document.getElementById("quick-popular-chips").addEventListener("click", (e) => {
@@ -1495,7 +1539,7 @@
       const idx = Number(inp.dataset.bundleInput);
       if (state.bundleItems[idx]) {
         state.bundleItems[idx].qty = inp.value === "" ? 0 : Math.max(0, Number(inp.value));
-        renderConversionSection();
+        updateConversionValuesOnly();
       }
     });
 
