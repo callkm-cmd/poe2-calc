@@ -125,8 +125,9 @@ def fetch_json(url: str):
     return json.loads(fetch_raw(url))
 
 
-def fetch_korean_names():
+def fetch_korean_names_and_icons():
     ko_map = dict(EXTRA_KO_OVERRIDES)
+    icon_map = {}
     try:
         text = fetch_raw(EE2_KO_URL)
         for line in text.splitlines():
@@ -135,11 +136,14 @@ def fetch_korean_names():
             obj = json.loads(line)
             ref = obj.get("refName")
             ko = obj.get("name")
+            ico = obj.get("icon")
             if ref and ko:
                 ko_map[ref] = ko
+            if ref and ico and ico.startswith("https://web.poecdn.com/"):
+                icon_map.setdefault(ref, ico)
     except Exception as e:
-        print("Warning: failed to fetch EE2 ko names:", e)
-    return ko_map
+        print("Warning: failed to fetch EE2 ko names/icons:", e)
+    return ko_map, icon_map
 
 
 def fetch_ggg_market_stats(league_id: str, valid_ids: set):
@@ -195,7 +199,7 @@ def main():
     if not isinstance(leagues, list) or not leagues:
         raise RuntimeError("No leagues returned from poe.ninja")
 
-    ko_map = fetch_korean_names()
+    ko_map, icon_map = fetch_korean_names_and_icons()
     league_id = leagues[0].get("id") or leagues[0].get("name")
     all_items = []
     seen_ids = set()
@@ -233,7 +237,7 @@ def main():
                     "name": en_name,
                     "ko": ko_map.get(en_name, en_name),
                     "tab": cat_key,
-                    "image": it.get("image", ""),
+                    "image": icon_map.get(en_name) or it.get("image", ""),
                     "divineValue": round(float(val), 8),
                     "volume": round(float(line.get("volumePrimaryValue") or 0), 2),
                     "tradedMarkets": 0,
